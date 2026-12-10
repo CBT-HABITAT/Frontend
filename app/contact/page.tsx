@@ -81,9 +81,9 @@ export default function ContactPage() {
 
       <TrustStrip />
 
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="pb-10 pt-16 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
             <DevisForm />
 
             <aside className="space-y-5">
@@ -145,46 +145,53 @@ export default function ContactPage() {
                     </span>
                     <SocialLinks />
                   </div>
+                  <div className="mt-5 border-t border-white/10 pt-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                      Pourquoi nous choisir ?
+                    </p>
+                    <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+                      {guarantees.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs leading-snug text-white/75"
+                        >
+                          <Icon
+                            name="check"
+                            className="mt-0.5 size-3.5 shrink-0 text-brand"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-
-              <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm">
-                <p className="font-display text-base font-semibold text-ink">
-                  Pourquoi nous choisir ?
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {guarantees.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 text-sm text-ink/70"
-                    >
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand">
-                        <Icon name="check" className="size-3.5" />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm">
-                <div className="h-56 overflow-hidden rounded-2xl border border-ink/10 bg-ink/5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-ink">
+                      Notre atelier
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                      {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
+                      {siteConfig.address.city}
+                    </p>
+                  </div>
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand">
+                    <Icon name="mapPin" className="size-5" />
+                  </span>
+                </div>
+                <div className="mt-4 aspect-video overflow-hidden rounded-2xl border border-ink/10 bg-ink/5">
                   <MapEmbed />
                 </div>
-                <p className="mt-4 text-sm font-semibold text-ink">
-                  Notre atelier
-                </p>
-                <p className="mt-1 text-sm text-ink/60">
-                  {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
-                  {siteConfig.address.city}
-                </p>
                 <a
                   href={siteConfig.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-all hover:gap-3"
                 >
-                  Ouvrir dans Google Maps
+                  Voir l&apos;itinéraire dans Google Maps
                   <Icon name="arrowUpRight" className="size-4" />
                 </a>
               </div>
@@ -193,7 +200,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <ZonesSection />
+      <ZonesSection className="pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-16" />
 
       <FaqSection
         items={contactFaq}

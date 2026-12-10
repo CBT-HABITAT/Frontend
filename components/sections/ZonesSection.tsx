@@ -5,9 +5,13 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/lib/site";
 
-export function ZonesSection() {
+export function ZonesSection({
+  className = "py-20 sm:py-24 lg:py-28",
+}: {
+  className?: string;
+}) {
   return (
-    <section className="py-20 sm:py-24 lg:py-28">
+    <section className={className}>
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
           <div>
