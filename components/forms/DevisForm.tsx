@@ -46,10 +46,21 @@ const fieldClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-ink";
 
-export function DevisForm() {
+type DevisFormProps = {
+  variant?: "standard" | "compact";
+  title?: string;
+  description?: string;
+};
+
+export function DevisForm({
+  variant = "standard",
+  title = "Décrivez-nous votre projet",
+  description = "Réponse sous 24h ouvrées. Devis gratuit et sans engagement.",
+}: DevisFormProps) {
+  const compact = variant === "compact";
   const [state, setState] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [sent, setSent] = useState(false);
+  const [prepared, setPrepared] = useState(false);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setState((previous) => ({ ...previous, [key]: value }));
@@ -65,13 +76,20 @@ export function DevisForm() {
     } else if (!/^[+0-9\s().-]{8,}$/.test(state.phone)) {
       next.phone = "Le numéro semble incomplet.";
     }
-    if (!state.email.trim()) {
+    if (!compact && !state.email.trim()) {
       next.email = "Indiquez votre adresse email.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) {
+    } else if (
+      state.email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)
+    ) {
       next.email = "L'adresse email semble invalide.";
     }
-    if (!state.city.trim()) next.city = "Indiquez votre ville ou code postal.";
-    if (!state.project) next.project = "Sélectionnez le type de projet.";
+    if (!compact) {
+      if (!state.city.trim()) next.city = "Indiquez votre ville ou code postal.";
+      if (!state.project) next.project = "Sélectionnez le type de projet.";
+    } else if (!state.message.trim()) {
+      next.message = "Décrivez brièvement votre problème.";
+    }
     if (!state.consent) next.consent = "Merci d'accepter le traitement de vos données.";
 
     setErrors(next);
@@ -81,46 +99,49 @@ export function DevisForm() {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validate()) return;
-
-    // Simulation front : brancher ici un envoi email / CRM.
-    setSent(true);
+    setPrepared(true);
   };
 
-  if (sent) {
+  const emailLines = [
+    `Nom : ${state.name}`,
+    `Téléphone : ${state.phone}`,
+    ...(state.email.trim() ? [`E-mail : ${state.email}`] : []),
+    ...(!compact
+      ? [
+          `Ville : ${state.city}`,
+          `Type de projet : ${state.project}`,
+          `Créneau d'appel : ${state.callTime}`,
+        ]
+      : []),
+    ...(state.message.trim() ? [`Message :\n${state.message}`] : []),
+  ];
+  const mailtoHref = `mailto:${siteConfig.email}?${new URLSearchParams({
+    subject: `Demande de devis CBT Habitat - ${state.name}`,
+    body: emailLines.join("\n"),
+  })}`;
+
+  if (prepared) {
     return (
       <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10">
         <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
           <Icon name="checkCircle" className="size-7" />
         </span>
         <h2 className="mt-6 font-display text-2xl font-semibold text-ink">
-          Merci {state.name.split(" ")[0]} !
+          Votre demande est prête
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-ink/65">
-          Votre demande a bien été prise en compte. Un conseiller CBT Habitat
-          vous recontacte rapidement pour analyser votre projet et préparer
-          votre devis gratuit.
+          Aucun message n&apos;a encore été envoyé. Ouvrez votre messagerie,
+          relisez les informations, puis validez l&apos;envoi pour nous contacter.
         </p>
 
-        <dl className="mt-6 grid gap-3 rounded-2xl border border-ink/10 bg-cream/60 p-5 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="text-ink/45">Projet</dt>
-            <dd className="mt-0.5 font-medium text-ink">{state.project}</dd>
-          </div>
-          <div>
-            <dt className="text-ink/45">Ville</dt>
-            <dd className="mt-0.5 font-medium text-ink">{state.city}</dd>
-          </div>
-          <div>
-            <dt className="text-ink/45">Téléphone</dt>
-            <dd className="mt-0.5 font-medium text-ink">{state.phone}</dd>
-          </div>
-          <div>
-            <dt className="text-ink/45">Créneau d&apos;appel</dt>
-            <dd className="mt-0.5 font-medium text-ink">{state.callTime}</dd>
-          </div>
-        </dl>
-
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={mailtoHref}
+            className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold tracking-tight text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            Ouvrir ma messagerie
+            <Icon name="mail" className="size-4" />
+          </a>
           <ButtonLink href={siteConfig.phoneHref} size="lg">
             <Icon name="phone" className="size-4" />
             {siteConfig.phone}
@@ -132,10 +153,10 @@ export function DevisForm() {
             onClick={() => {
               setState(initialState);
               setErrors({});
-              setSent(false);
+              setPrepared(false);
             }}
           >
-            Envoyer une autre demande
+            Modifier ma demande
           </Button>
         </div>
       </div>
@@ -151,10 +172,10 @@ export function DevisForm() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink">
-            Décrivez-nous votre projet
+            {title}
           </h2>
           <p className="mt-1.5 text-sm text-ink/55">
-            Réponse sous 24h ouvrées. Devis gratuit et sans engagement.
+            {description}
           </p>
         </div>
         <span className="hidden rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand sm:inline-block">
@@ -211,7 +232,7 @@ export function DevisForm() {
 
         <div>
           <label htmlFor="email" className={labelClass}>
-            Email <span className="text-brand">*</span>
+            E-mail {compact ? "(facultatif)" : <span className="text-brand">*</span>}
           </label>
           <input
             id="email"
@@ -232,99 +253,105 @@ export function DevisForm() {
           ) : null}
         </div>
 
-        <div>
-          <label htmlFor="city" className={labelClass}>
-            Ville / code postal <span className="text-brand">*</span>
-          </label>
-          <input
-            id="city"
-            name="city"
-            type="text"
-            autoComplete="address-level2"
-            value={state.city}
-            onChange={(event) => update("city", event.target.value)}
-            placeholder="Toulouse 31000"
-            className={cn(fieldClass, errors.city && "border-red-400")}
-            aria-invalid={Boolean(errors.city)}
-            aria-describedby={errors.city ? "error-city" : undefined}
-          />
-          {errors.city ? (
-            <p id="error-city" className="mt-1.5 text-xs text-red-600">
-              {errors.city}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="sm:col-span-2">
-          <label htmlFor="project" className={labelClass}>
-            Type de projet <span className="text-brand">*</span>
-          </label>
-          <div className="relative">
-            <select
-              id="project"
-              name="project"
-              value={state.project}
-              onChange={(event) => update("project", event.target.value)}
-              className={cn(
-                fieldClass,
-                "appearance-none pr-10",
-                errors.project && "border-red-400",
-              )}
-              aria-invalid={Boolean(errors.project)}
-              aria-describedby={errors.project ? "error-project" : undefined}
-            >
-              <option value="">Sélectionnez un service…</option>
-              {services.map((service) => (
-                <option key={service.slug} value={service.title}>
-                  {service.title}
-                </option>
-              ))}
-              <option value="Autre / je ne sais pas encore">
-                Autre / je ne sais pas encore
-              </option>
-            </select>
-            <Icon
-              name="chevronDown"
-              className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink/40"
+        {!compact ? (
+          <div>
+            <label htmlFor="city" className={labelClass}>
+              Ville / code postal <span className="text-brand">*</span>
+            </label>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              autoComplete="address-level2"
+              value={state.city}
+              onChange={(event) => update("city", event.target.value)}
+              placeholder="Toulouse 31000"
+              className={cn(fieldClass, errors.city && "border-red-400")}
+              aria-invalid={Boolean(errors.city)}
+              aria-describedby={errors.city ? "error-city" : undefined}
             />
+            {errors.city ? (
+              <p id="error-city" className="mt-1.5 text-xs text-red-600">
+                {errors.city}
+              </p>
+            ) : null}
           </div>
-          {errors.project ? (
-            <p id="error-project" className="mt-1.5 text-xs text-red-600">
-              {errors.project}
-            </p>
-          ) : null}
-        </div>
+        ) : null}
 
-        <div className="sm:col-span-2">
-          <span className={labelClass}>Quand pouvons-nous vous appeler ?</span>
-          <div className="flex flex-wrap gap-2">
-            {callTimes.map((time) => (
-              <label
-                key={time}
+        {!compact ? (
+          <div className="sm:col-span-2">
+            <label htmlFor="project" className={labelClass}>
+              Type de projet <span className="text-brand">*</span>
+            </label>
+            <div className="relative">
+              <select
+                id="project"
+                name="project"
+                value={state.project}
+                onChange={(event) => update("project", event.target.value)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
-                  state.callTime === time
-                    ? "border-brand bg-brand text-white"
-                    : "border-ink/15 bg-white text-ink/70 hover:border-ink/30",
+                  fieldClass,
+                  "appearance-none pr-10",
+                  errors.project && "border-red-400",
                 )}
+                aria-invalid={Boolean(errors.project)}
+                aria-describedby={errors.project ? "error-project" : undefined}
               >
-                <input
-                  type="radio"
-                  name="callTime"
-                  value={time}
-                  checked={state.callTime === time}
-                  onChange={() => update("callTime", time)}
-                  className="sr-only"
-                />
-                {time}
-              </label>
-            ))}
+                <option value="">Sélectionnez un service…</option>
+                {services.map((service) => (
+                  <option key={service.slug} value={service.title}>
+                    {service.title}
+                  </option>
+                ))}
+                <option value="Autre / je ne sais pas encore">
+                  Autre / je ne sais pas encore
+                </option>
+              </select>
+              <Icon
+                name="chevronDown"
+                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink/40"
+              />
+            </div>
+            {errors.project ? (
+              <p id="error-project" className="mt-1.5 text-xs text-red-600">
+                {errors.project}
+              </p>
+            ) : null}
           </div>
-        </div>
+        ) : null}
+
+        {!compact ? (
+          <div className="sm:col-span-2">
+            <span className={labelClass}>Quand pouvons-nous vous appeler ?</span>
+            <div className="flex flex-wrap gap-2">
+              {callTimes.map((time) => (
+                <label
+                  key={time}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                    state.callTime === time
+                      ? "border-brand bg-brand text-white"
+                      : "border-ink/15 bg-white text-ink/70 hover:border-ink/30",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="callTime"
+                    value={time}
+                    checked={state.callTime === time}
+                    onChange={() => update("callTime", time)}
+                    className="sr-only"
+                  />
+                  {time}
+                </label>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
-            Votre message
+            Votre besoin {compact ? <span className="text-brand">*</span> : null}
           </label>
           <textarea
             id="message"
@@ -332,9 +359,25 @@ export function DevisForm() {
             rows={4}
             value={state.message}
             onChange={(event) => update("message", event.target.value)}
-            placeholder="Décrivez votre besoin, l'état de votre toiture, vos délais…"
-            className={cn(fieldClass, "resize-y")}
+            placeholder={
+              compact
+                ? "Expliquez-nous votre problème en quelques mots…"
+                : "Décrivez votre besoin, l'état de votre toiture, vos délais…"
+            }
+            maxLength={2000}
+            className={cn(
+              fieldClass,
+              "resize-y",
+              errors.message && "border-red-400",
+            )}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "error-message" : undefined}
           />
+          {errors.message ? (
+            <p id="error-message" className="mt-1.5 text-xs text-red-600">
+              {errors.message}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -363,12 +406,12 @@ export function DevisForm() {
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" size="lg" className="w-full sm:w-auto">
-          Envoyer ma demande
+          Préparer mon e-mail
           <Icon name="send" className="size-4" />
         </Button>
         <p className="flex items-center gap-2 text-xs text-ink/50">
           <Icon name="shield" className="size-4 text-brand" />
-          Vos données restent confidentielles.
+          Vous validerez l&apos;envoi depuis votre messagerie.
         </p>
       </div>
     </form>

@@ -10,14 +10,9 @@ export function GallerySection() {
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Nos réalisations"
-            title={
-              <>
-                Des chantiers menés{" "}
-                <span className="text-brand">avec soin</span>
-              </>
-            }
-            description="Découvrez nos chantiers de toiture, d’isolation, de façade et de rénovation à Toulouse et en Occitanie."
+            eyebrow="Réalisations"
+            title="Nos chantiers"
+            description="Toutes ces photos viennent des chantiers que nous avons réalisés."
           />
           <ButtonLink
             href="/contact"

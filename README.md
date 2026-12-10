@@ -5,7 +5,7 @@ rénovation énergétique à Toulouse et en Occitanie.
 
 Le site est en français, optimisé pour le référencement local et pensé mobile
 d'abord. Les pages sont prégénérées lorsque possible ; les avis Google sont
-chargés à la requête.
+consultés sur la fiche Google de l'entreprise.
 
 ## Stack
 
@@ -34,7 +34,7 @@ npm run lint     # ESLint
 
 | Route | Contenu |
 | --- | --- |
-| `/` | Accueil (hero, services, méthode, réalisations, avis, blog) |
+| `/` | Accueil (couverture, réalisations, note Google, méthode, avis, devis) |
 | `/services` | Liste des 6 services + FAQ |
 | `/services/[slug]` | Détail d'un service (bénéfices, prestation, FAQ) |
 | `/a-propos` | Présentation, valeurs, zone d'intervention |
@@ -69,22 +69,24 @@ de `lib/` : le contenu est centralisé et typé.
 
 ## Formulaire de devis
 
-Le formulaire (`components/forms/DevisForm.tsx`) fonctionne en **simulation** :
+Le formulaire (`components/forms/DevisForm.tsx`) valide les champs côté client et
+prépare un e-mail avec les informations saisies :
 
-- validation côté client (champs requis, e-mail, téléphone, consentement RGPD) ;
-- écran de confirmation après envoi ;
-- aucune donnée n'est transmise à un serveur.
+- l'utilisateur relit le message et valide lui-même son envoi depuis sa
+  messagerie ;
+- aucune donnée n'est envoyée ou stockée par le site.
 
-Pour le brancher, remplacez la simulation dans `handleSubmit` par un appel à
-votre API, un service d'e-mailing ou un CRM, puis gérez les états d'erreur.
+Pour recevoir les demandes directement depuis le site, il faudra connecter un
+service d'envoi ou un CRM et gérer les retours d'erreur.
 
 ## Avis Google
 
-La section des avis intègre une carte Google Maps et un lien de recherche vers
-les avis. Cette solution n'affiche pas de citations copiées ou de note non
-vérifiée et ne nécessite ni clé API, ni compte Google Cloud. Le lien recherche
-CBT Habitat à Labège ; remplacez `googleReviewsUrl` dans `lib/site.ts` par l'URL
-de la fiche exacte si vous l'avez.
+La page d'accueil affiche la note `4,9/5` et les `356 avis` indiqués dans le
+brief client, puis une carte Google Maps et un lien de recherche. Ces chiffres
+sont statiques et doivent être vérifiés avant publication. Aucun avis individuel
+n'est copié et cette intégration ne nécessite ni clé API ni compte Google Cloud.
+Le lien recherche CBT Habitat à Labège ; remplacez `googleReviewsUrl` dans
+`lib/site.ts` par l'URL directe de la fiche si elle est disponible.
 
 ## Direction artistique
 

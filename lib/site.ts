@@ -9,6 +9,9 @@ export type NavItem = {
   href: string;
 };
 
+const googleReviewsUrl =
+  "https://www.google.com/maps/search/?api=1&query=CBT+Habitat+Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge";
+
 export const siteConfig = {
   name: "CBT Habitat",
   legalName: "CBT Habitat",
@@ -30,8 +33,9 @@ export const siteConfig = {
   hours: "Lun – Ven : 9h00 – 18h30",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge",
-  googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=CBT+Habitat+Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge",
+  googleReviewsUrl,
+  googleReviewRating: "4,9",
+  googleReviewCount: 356,
   socials: [
     {
       label: "Facebook",
@@ -52,9 +56,7 @@ export const siteConfig = {
   nav: [
     { label: "Accueil", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "À propos", href: "/a-propos" },
     { label: "Réalisations", href: "/#realisations" },
-    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   stats: [

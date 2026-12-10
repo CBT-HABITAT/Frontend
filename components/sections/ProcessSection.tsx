@@ -7,27 +7,27 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const steps = [
   {
     number: "01",
-    icon: "search",
-    title: "Contact & analyse",
-    text: "Un conseiller vous contacte pour discuter de votre projet et analyser vos besoins.",
+    icon: "phone",
+    title: "Votre appel",
+    text: "Vous nous expliquez le problème en quelques minutes. Nous vous disons tout de suite si c'est urgent.",
   },
   {
     number: "02",
-    icon: "ruler",
-    title: "Étude technique",
-    text: "Un technicien qualifié évalue la faisabilité des travaux et vous remet un devis détaillé.",
+    icon: "search",
+    title: "La visite",
+    text: "Nous montons sur le toit pour trouver l'origine du problème. Une fuite ne se voit presque jamais depuis le sol.",
   },
   {
     number: "03",
     icon: "clipboard",
-    title: "Validation & planning",
-    text: "Vous validez le devis et nous planifions les travaux selon vos disponibilités.",
+    title: "Le devis",
+    text: "Un devis clair et détaillé, gratuit et sans engagement.",
   },
   {
     number: "04",
     icon: "wrench",
-    title: "Réalisation",
-    text: "Nos artisans certifiés RGE interviennent avec soin pour un résultat de qualité.",
+    title: "Le chantier",
+    text: "Dates respectées, abords protégés et chantier nettoyé à la fin.",
   },
 ] as const;
 
@@ -55,11 +55,11 @@ export function ProcessSection() {
             tone="dark"
             title={
               <>
-                Votre projet en{" "}
-                <span className="text-brand">4 étapes simples</span>
+                Comment ça{" "}
+                <span className="text-brand">se passe ?</span>
               </>
             }
-            description="De la première prise de contact à la réception des travaux, nous avançons avec vous, en toute transparence."
+            description="De votre appel à la fin du chantier, en 4 étapes simples."
           />
 
           <div className="flex w-fit items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5 backdrop-blur-sm">
@@ -131,11 +131,11 @@ export function ProcessSection() {
 
         <div className="mt-14 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <ButtonLink href="/contact" size="lg">
-            Décrivez-nous votre projet
+            Demander un devis gratuit
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>
           <p className="text-xs text-white/50">
-            Réponse sous 24h ouvrées · Devis gratuit et sans engagement
+            Devis gratuit et sans engagement
           </p>
         </div>
       </Container>

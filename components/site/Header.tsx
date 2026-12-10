@@ -47,6 +47,7 @@ export function Header() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const [scrolled, setScrolled] = useState(false);
+  const [activeHomeHref, setActiveHomeHref] = useState("/");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -56,11 +57,47 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionHrefs = new Map([
+      ["accueil", "/"],
+      ["services", "/services"],
+      ["realisations", "/#realisations"],
+      ["devis", "/contact"],
+    ]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (left, right) =>
+              left.boundingClientRect.top - right.boundingClientRect.top,
+          )[0];
+        const href = current && sectionHrefs.get(current.target.id);
+        if (href) setActiveHomeHref(href);
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+
+    for (const id of sectionHrefs.keys()) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const isActive = (href: string) =>
+    pathname === "/"
+      ? activeHomeHref === href
+      : isActivePath(pathname, hash, href);
 
   return (
     <>
@@ -110,7 +147,7 @@ export function Header() {
           <nav aria-label="Navigation principale" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {siteConfig.nav.map((item) => {
-                const active = isActivePath(pathname, hash, item.href);
+                const active = isActive(item.href);
                 return (
                   <li key={item.href}>
                     <Link
@@ -194,7 +231,7 @@ export function Header() {
                       href={item.href}
                       className={cn(
                         "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
-                        isActivePath(pathname, hash, item.href)
+                        isActive(item.href)
                           ? "bg-ink text-white"
                           : "text-ink/80 hover:bg-ink/[0.05]",
                       )}

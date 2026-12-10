@@ -94,11 +94,18 @@ export function GalleryGrid() {
           const cover = project.images[0];
           const photoCount = project.images.length;
           const photoLabel = photoCount === 1 ? "photo" : "photos";
+          const fillsIncompleteLastRow =
+            realizations.length % 3 === 2 &&
+            index >= realizations.length - 2;
 
           return (
             <Reveal
               key={project.slug}
-              className="w-full sm:w-[calc((100%_-_1.25rem)_/_2)] lg:w-[calc((100%_-_2.5rem)_/_3)]"
+              className={`w-full sm:w-[calc((100%_-_1.25rem)_/_2)] ${
+                fillsIncompleteLastRow
+                  ? "lg:w-[calc((100%_-_1.25rem)_/_2)]"
+                  : "lg:w-[calc((100%_-_2.5rem)_/_3)]"
+              }`}
               delay={(index % 3) * 60}
             >
               <button
