@@ -1,91 +1,50 @@
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/icons";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-
-// Avis d'exemple : à remplacer par les avis clients réels de CBT Habitat.
-const testimonials = [
-  {
-    quote:
-      "Une équipe sérieuse et à l'écoute. Notre toiture a été refaite en un temps record, avec un rendu impeccable. Je recommande vivement.",
-    name: "Sophie M.",
-    city: "Toulouse",
-    service: "Rénovation de toiture",
-  },
-  {
-    quote:
-      "Nous avons fait isoler les combles et installer une VMC. La maison est plus saine et les factures ont baissé. Merci pour les conseils.",
-    name: "Julien R.",
-    city: "Balma",
-    service: "Isolation & ventilation",
-  },
-  {
-    quote:
-      "Ravalement de façade réalisé avec soin. Chantier propre, équipe ponctuelle et devis respecté. Un vrai professionnalisme.",
-    name: "Nathalie D.",
-    city: "Labège",
-    service: "Rénovation de façade",
-  },
-];
+import { siteConfig } from "@/lib/site";
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 sm:py-24 lg:py-28">
+    <section id="avis" className="bg-cream py-20 sm:py-24 lg:py-28">
       <Container>
-        <div className="flex flex-col items-center gap-6 text-center">
-          <SectionHeading
-            eyebrow="Avis clients"
-            align="center"
-            title={
-              <>
-                Ce que nos clients disent de{" "}
-                <span className="text-brand">CBT Habitat</span>
-              </>
-            }
-          />
-          <div className="inline-flex items-center gap-3 rounded-full border border-ink/10 bg-white px-5 py-2.5 shadow-sm">
-            <span className="flex items-center gap-0.5 text-brand">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Icon key={index} name="star" className="size-4 fill-current" />
-              ))}
-            </span>
-            <span className="text-sm font-semibold text-ink">5/5</span>
-            <span className="text-sm text-ink/50">· Plus de 200 clients satisfaits</span>
-          </div>
-        </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+            Avis
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl">
+            Ce que disent nos clients
+          </h2>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {testimonials.map((testimonial, index) => (
-            <Reveal key={testimonial.name} delay={index * 90} className="h-full">
-              <figure className="flex h-full flex-col rounded-3xl border border-ink/10 bg-white p-7 shadow-sm">
-                <span className="flex items-center gap-0.5 text-brand">
-                  {Array.from({ length: 5 }).map((_, starIndex) => (
-                    <Icon
-                      key={starIndex}
-                      name="star"
-                      className="size-4 fill-current"
-                    />
-                  ))}
-                </span>
-                <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/75">
-                  « {testimonial.quote} »
-                </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
-                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-ink font-display text-sm font-semibold text-white">
-                    {testimonial.name.charAt(0)}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-xs text-ink/50">
-                      {testimonial.city} · {testimonial.service}
-                    </p>
-                  </div>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink/70">
+            <Icon name="star" className="size-5 fill-brand text-brand" />
+            <span className="font-semibold text-ink">
+              {siteConfig.googleReviewRating} sur 5
+            </span>
+            <span>sur Google,</span>
+            <span className="font-semibold text-ink">
+              {siteConfig.googleReviewCount} avis
+            </span>
+          </div>
+
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={siteConfig.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
+            >
+              <Icon name="star" className="size-4 fill-current" />
+              Laisser un avis sur Google
+            </a>
+            <a
+              href={siteConfig.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto"
+            >
+              Voir la fiche et tous les avis
+              <Icon name="arrowUpRight" className="size-4" />
+            </a>
+          </div>
         </div>
       </Container>
     </section>

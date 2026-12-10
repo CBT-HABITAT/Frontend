@@ -31,8 +31,11 @@ export function Footer() {
               <Logo />
             </div>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/65">
-              Professionnel, innovant et fiable. CBT Habitat vous accompagne
-              dans la rénovation de votre habitat à Toulouse et en Occitanie.
+              CBT Habitat vous accompagne pour vos travaux de toiture,
+              charpente et zinguerie à Balma, Toulouse et alentours.
+            </p>
+            <p className="mt-3 text-xs text-white/45">
+              SIRET : 884 396 300 00011
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80">
               <Icon name="shield" className="size-4 text-brand" />
