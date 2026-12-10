@@ -15,18 +15,19 @@ const sections = [
   {
     title: "Éditeur du site",
     content: [
-      `${siteConfig.name} — ${siteConfig.tagline}.`,
-      `Adresse : ${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}, ${siteConfig.address.country}.`,
-      `Téléphone : ${siteConfig.phone} — Email : ${siteConfig.email}.`,
-      "Numéro SIRET : [à compléter]. Forme juridique : [à compléter]. Capital social : [à compléter].",
-      "Responsable de la publication : [à compléter].",
+      `Le présent site, accessible à l'adresse ${siteConfig.url}, est édité par :`,
+      "Caubet Jason",
+      "Nom commercial : CBT Habitat",
+      "Rue de la découverte, 31670 Labège, France",
+      "SIRET : 884 396 300 00011",
+      "Directeur de la publication : Caubet Jason.",
     ],
   },
   {
     title: "Hébergement",
     content: [
-      "Le site est hébergé par : [nom de l'hébergeur à compléter].",
-      "Adresse de l'hébergeur : [à compléter].",
+      "Production : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.",
+      "Préproduction : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.",
     ],
   },
   {
@@ -97,10 +98,9 @@ export default function LegalPage() {
             ))}
 
             <p className="rounded-2xl border border-ink/10 bg-white p-5 text-xs leading-relaxed text-ink/50">
-              Ces mentions légales sont fournies à titre indicatif dans le cadre
-              de la refonte du site. Les informations entre crochets doivent
-              être complétées avec les données officielles de l&apos;entreprise
-              avant la mise en ligne.
+              Vérifiez que les informations relatives à l&apos;éditeur et aux
+              hébergeurs correspondent aux contrats et à la configuration
+              effective du site avant sa mise en ligne.
             </p>
           </div>
         </Container>
