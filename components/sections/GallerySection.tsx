@@ -17,7 +17,7 @@ export function GallerySection() {
                 <span className="text-brand">avec soin</span>
               </>
             }
-            description="Quelques exemples de couvertures, réfections et travaux réalisés chez nos clients à Toulouse et en Occitanie."
+            description="Découvrez nos chantiers de toiture, d’isolation, de façade et de rénovation à Toulouse et en Occitanie."
           />
           <ButtonLink
             href="/contact"
