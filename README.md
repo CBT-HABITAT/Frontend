@@ -3,8 +3,9 @@
 Site vitrine de **CBT Habitat**, entreprise de couverture, isolation, façade et
 rénovation énergétique à Toulouse et en Occitanie.
 
-Le site est entièrement statique, en français, optimisé pour le référencement
-local et pensé mobile d'abord.
+Le site est en français, optimisé pour le référencement local et pensé mobile
+d'abord. Les pages sont prégénérées lorsque possible ; les avis Google sont
+chargés à la requête.
 
 ## Stack
 
@@ -76,6 +77,14 @@ Le formulaire (`components/forms/DevisForm.tsx`) fonctionne en **simulation** :
 
 Pour le brancher, remplacez la simulation dans `handleSubmit` par un appel à
 votre API, un service d'e-mailing ou un CRM, puis gérez les états d'erreur.
+
+## Avis Google
+
+La section des avis intègre une carte Google Maps et un lien de recherche vers
+les avis. Cette solution n'affiche pas de citations copiées ou de note non
+vérifiée et ne nécessite ni clé API, ni compte Google Cloud. Le lien recherche
+CBT Habitat à Labège ; remplacez `googleReviewsUrl` dans `lib/site.ts` par l'URL
+de la fiche exacte si vous l'avez.
 
 ## Direction artistique
 

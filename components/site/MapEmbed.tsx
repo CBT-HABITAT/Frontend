@@ -10,16 +10,18 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
 export function MapEmbed({
   className,
   title = `Carte Google Maps — ${siteConfig.name}, ${address}`,
+  loading = "eager",
 }: {
   className?: string;
   title?: string;
+  loading?: "eager" | "lazy";
 }) {
   return (
     <iframe
       src={mapSrc}
       title={title}
       className={cn("block h-full w-full border-0", className)}
-      loading="eager"
+      loading={loading}
       allowFullScreen
       referrerPolicy="no-referrer-when-downgrade"
     />

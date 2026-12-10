@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const highlights = [
   { icon: "shield", label: "Certifié RGE" },
   { icon: "users", label: "200+ clients" },
-  { icon: "star", label: "Avis 5/5" },
+  { icon: "star", label: "Avis Google" },
   { icon: "calendar", label: "Devis gratuit" },
 ] as const;
 

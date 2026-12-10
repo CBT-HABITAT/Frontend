@@ -30,6 +30,8 @@ export const siteConfig = {
   hours: "Lun – Ven : 9h00 – 18h30",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge",
+  googleReviewsUrl:
+    "https://www.google.com/maps/search/?api=1&query=CBT+Habitat+Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge",
   socials: [
     {
       label: "Facebook",
@@ -59,7 +61,7 @@ export const siteConfig = {
     { value: "8+", label: "années d'expérience" },
     { value: "200+", label: "clients satisfaits" },
     { value: "99%", label: "de satisfaction" },
-    { value: "5/5", label: "note moyenne" },
+    { value: "Avis", label: "sur Google" },
   ],
   zones: [
     "Toulouse",
