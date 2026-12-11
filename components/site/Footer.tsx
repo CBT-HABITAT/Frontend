@@ -8,9 +8,7 @@ import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
 
 const companyLinks = [
-  { label: "À propos", href: "/a-propos" },
   { label: "Nos réalisations", href: "/#realisations" },
-  { label: "Blog & conseils", href: "/blog" },
   { label: "Contact & devis", href: "/#devis" },
   { label: "Mentions légales", href: "/mentions-legales" },
 ];
