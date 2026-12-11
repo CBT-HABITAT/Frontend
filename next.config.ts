@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/a-propos",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/blog/:path*",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/services",
         destination: "/#services",
         permanent: true,
