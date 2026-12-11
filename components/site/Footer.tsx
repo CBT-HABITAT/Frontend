@@ -11,7 +11,7 @@ const companyLinks = [
   { label: "À propos", href: "/a-propos" },
   { label: "Nos réalisations", href: "/#realisations" },
   { label: "Blog & conseils", href: "/blog" },
-  { label: "Contact & devis", href: "/contact" },
+  { label: "Contact & devis", href: "/#devis" },
   { label: "Mentions légales", href: "/mentions-legales" },
 ];
 
@@ -52,7 +52,7 @@ export function Footer() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services/${service.slug}`}
+                    href="/#services"
                     className="text-white/70 transition-colors hover:text-brand"
                   >
                     {service.navTitle}
@@ -118,7 +118,7 @@ export function Footer() {
               </p>
             </div>
             <ButtonLink
-              href="/contact#devis"
+              href="/#devis"
               variant="primary"
               size="md"
               className="mt-6 w-full"

@@ -47,7 +47,7 @@ export function CtaSection({
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <ButtonLink href="/contact#devis" size="lg" className="w-full sm:w-auto">
+              <ButtonLink href="/#devis" size="lg" className="w-full sm:w-auto">
                 Demander un devis gratuit
                 <Icon
                   name="arrowRight"

@@ -12,10 +12,10 @@ export function GallerySection() {
           <SectionHeading
             eyebrow="Réalisations"
             title="Nos chantiers"
-            description="Toutes ces photos viennent des chantiers que nous avons réalisés."
+            description="Un aperçu en images de nos travaux réalisés à Toulouse et dans les environs."
           />
           <ButtonLink
-            href="/contact#devis"
+            href="/#devis"
             variant="outline"
             size="md"
             className="shrink-0"

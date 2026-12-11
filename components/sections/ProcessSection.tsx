@@ -119,7 +119,7 @@ export function ProcessSection() {
         </ol>
 
         <div className="mt-14 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <ButtonLink href="/contact#devis" size="lg">
+          <ButtonLink href="/#devis" size="lg">
             Demander un devis gratuit
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>

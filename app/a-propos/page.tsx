@@ -70,7 +70,7 @@ export default function AboutPage() {
         }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact#devis" size="lg">
+          <ButtonLink href="/#devis" size="lg">
             Parler de mon projet
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>

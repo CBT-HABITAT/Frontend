@@ -61,9 +61,9 @@ export function Header() {
 
     const sectionHrefs = new Map([
       ["accueil", "/"],
-      ["services", "/services"],
+      ["services", "/#services"],
       ["realisations", "/#realisations"],
-      ["devis", "/contact"],
+      ["devis", "/#devis"],
     ]);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -179,7 +179,7 @@ export function Header() {
               <Icon name="phone" className="size-4 text-brand" />
               Appeler
             </ButtonLink>
-            <ButtonLink href="/contact#devis" variant="primary" size="md">
+            <ButtonLink href="/#devis" variant="primary" size="md">
               Devis gratuit
               <Icon
                 name="arrowRight"
@@ -190,7 +190,7 @@ export function Header() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <ButtonLink
-              href="/contact#devis"
+              href="/#devis"
               variant="primary"
               size="sm"
               className="hidden sm:inline-flex"
@@ -245,7 +245,7 @@ export function Header() {
             </nav>
 
             <div className="mt-5 grid gap-2.5">
-              <ButtonLink href="/contact#devis" size="lg" className="w-full">
+              <ButtonLink href="/#devis" size="lg" className="w-full">
                 Demander un devis gratuit
                 <Icon name="arrowRight" className="size-4" />
               </ButtonLink>
