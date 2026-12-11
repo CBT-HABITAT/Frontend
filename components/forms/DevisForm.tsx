@@ -40,20 +40,7 @@ function DevisUrlSync({
   useEffect(() => {
     let focusTimer: number | undefined;
 
-    const syncFromUrl = () => {
-      const requestedService = services.find(
-        (service) => service.slug === requestedServiceSlug,
-      );
-
-      if (requestedService) {
-        setState((current) =>
-          current.project === requestedService.title
-            ? current
-            : { ...current, project: requestedService.title },
-        );
-      }
-
-      if (window.location.hash !== "#devis" && !requestedService) return;
+    const focusNameInput = () => {
       if (focusTimer !== undefined) window.clearTimeout(focusTimer);
 
       focusTimer = window.setTimeout(() => {
@@ -68,11 +55,48 @@ function DevisUrlSync({
       }, 100);
     };
 
+    const syncFromUrl = () => {
+      const requestedService = services.find(
+        (service) => service.slug === requestedServiceSlug,
+      );
+
+      if (requestedService) {
+        setState((current) =>
+          current.project === requestedService.title
+            ? current
+            : { ...current, project: requestedService.title },
+        );
+      }
+
+      if (window.location.hash !== "#devis" && !requestedService) return;
+      focusNameInput();
+    };
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      const destination = new URL(link.href, window.location.href);
+      if (
+        destination.origin !== window.location.origin ||
+        destination.pathname !== window.location.pathname ||
+        destination.hash !== "#devis"
+      ) {
+        return;
+      }
+
+      focusNameInput();
+    };
+
     syncFromUrl();
     window.addEventListener("hashchange", syncFromUrl);
+    document.addEventListener("click", handleDocumentClick);
     return () => {
       if (focusTimer !== undefined) window.clearTimeout(focusTimer);
       window.removeEventListener("hashchange", syncFromUrl);
+      document.removeEventListener("click", handleDocumentClick);
     };
   }, [nameInputRef, requestedServiceSlug, setState]);
 
