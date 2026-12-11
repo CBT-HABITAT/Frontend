@@ -6,6 +6,7 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
   title: "Couvreur à Balma et Toulouse | CBT Habitat",
@@ -28,6 +29,7 @@ export default function HomePage() {
         title="Demandez votre devis gratuit"
         description="Expliquez-nous votre problème en quelques mots. Nous vous rappelons rapidement pour fixer un rendez-vous."
       />
+      <ContactSection />
     </>
   );
 }

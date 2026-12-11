@@ -1,21 +1,11 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/icons";
-import { PageHero } from "@/components/sections/PageHero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
 import { DevisForm } from "@/components/forms/DevisForm";
-import { ZonesSection } from "@/components/sections/ZonesSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { SocialLinks } from "@/components/site/SocialLinks";
+import { FaqSection } from "./FaqSection";
+import { ZonesSection } from "./ZonesSection";
 import { MapEmbed } from "@/components/site/MapEmbed";
-
-export const metadata: Metadata = {
-  title: "Contact & devis gratuit",
-  description:
-    "Demandez votre devis gratuit CBT Habitat : couvreur, isolation, façade et rénovation énergétique à Toulouse et en Occitanie. Réponse sous 24h ouvrées.",
-  alternates: { canonical: "/contact" },
-};
+import { SocialLinks } from "@/components/site/SocialLinks";
 
 const contactFaq = [
   {
@@ -47,45 +37,28 @@ const guarantees = [
   "Un interlocuteur unique",
 ];
 
-export default function ContactPage() {
+export function ContactSection() {
   return (
     <>
-      <PageHero
-        eyebrow="Contact & devis"
-        title={
-          <>
-            Demandez votre{" "}
-            <span className="text-brand">devis gratuit</span>
-          </>
-        }
-        description="Décrivez-nous votre projet : un conseiller vous recontacte rapidement pour une première analyse et un devis détaillé, sans engagement."
-        breadcrumb={[
-          { label: "Accueil", href: "/" },
-          { label: "Contact" },
-        ]}
-      >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
-          <a
-            href={siteConfig.phoneHref}
-            className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-brand"
-          >
-            <Icon name="phone" className="size-4 text-brand" />
-            {siteConfig.phone}
-          </a>
-          <span className="inline-flex items-center gap-2">
-            <Icon name="clock" className="size-4 text-brand" />
-            {siteConfig.hours}
-          </span>
-        </div>
-      </PageHero>
-
-      <TrustStrip />
-
       <section
         id="devis"
-        className="scroll-mt-24 pb-10 pt-16 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24"
+        className="scroll-mt-24 bg-cream/60 py-20 sm:py-24 lg:py-28"
       >
         <Container>
+          <div className="mb-10 max-w-3xl">
+            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+              <span className="h-px w-6 bg-brand" />
+              Contact & devis
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">
+              Parlons de votre projet
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink/65 sm:text-lg">
+              Décrivez-nous votre besoin : un conseiller vous recontacte sous
+              24h ouvrées pour une première analyse et un devis gratuit.
+            </p>
+          </div>
+
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
             <DevisForm />
 
@@ -100,9 +73,9 @@ export default function ContactPage() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
                     Coordonnées
                   </p>
-                  <h2 className="mt-2 font-display text-xl font-semibold">
-                    Parlons de votre projet
-                  </h2>
+                  <h3 className="mt-2 font-display text-xl font-semibold">
+                    Parlons directement
+                  </h3>
 
                   <div className="mt-5 space-y-4 text-sm text-white/70">
                     <a
@@ -186,7 +159,7 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <div className="mt-4 aspect-video overflow-hidden rounded-2xl border border-ink/10 bg-ink/5">
-                  <MapEmbed />
+                  <MapEmbed loading="lazy" />
                 </div>
                 <a
                   href={siteConfig.mapsUrl}

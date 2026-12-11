@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import type {
+  Dispatch,
+  FormEvent,
+  RefObject,
+  SetStateAction,
+} from "react";
+import { useSearchParams } from "next/navigation";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,6 +26,58 @@ type FormState = {
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
+
+function DevisUrlSync({
+  nameInputRef,
+  setState,
+}: {
+  nameInputRef: RefObject<HTMLInputElement | null>;
+  setState: Dispatch<SetStateAction<FormState>>;
+}) {
+  const searchParams = useSearchParams();
+  const requestedServiceSlug = searchParams.get("service");
+
+  useEffect(() => {
+    let focusTimer: number | undefined;
+
+    const syncFromUrl = () => {
+      const requestedService = services.find(
+        (service) => service.slug === requestedServiceSlug,
+      );
+
+      if (requestedService) {
+        setState((current) =>
+          current.project === requestedService.title
+            ? current
+            : { ...current, project: requestedService.title },
+        );
+      }
+
+      if (window.location.hash !== "#devis" && !requestedService) return;
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
+
+      focusTimer = window.setTimeout(() => {
+        const nameInput = nameInputRef.current;
+        if (!nameInput) return;
+
+        nameInput.focus({ preventScroll: true });
+        nameInput.scrollIntoView({
+          behavior: "instant",
+          block: "center",
+        });
+      }, 100);
+    };
+
+    syncFromUrl();
+    window.addEventListener("hashchange", syncFromUrl);
+    return () => {
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
+      window.removeEventListener("hashchange", syncFromUrl);
+    };
+  }, [nameInputRef, requestedServiceSlug, setState]);
+
+  return null;
+}
 
 const initialState: FormState = {
   name: "",
@@ -62,48 +120,6 @@ export function DevisForm({
   const [errors, setErrors] = useState<FormErrors>({});
   const [prepared, setPrepared] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let focusTimer: number | undefined;
-
-    const syncFromUrl = () => {
-      const requestedServiceSlug = new URLSearchParams(
-        window.location.search,
-      ).get("service");
-      const requestedService = services.find(
-        (service) => service.slug === requestedServiceSlug,
-      );
-
-      if (requestedService) {
-        setState((current) =>
-          current.project === requestedService.title
-            ? current
-            : { ...current, project: requestedService.title },
-        );
-      }
-
-      if (window.location.hash !== "#devis" && !requestedService) return;
-      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
-
-      focusTimer = window.setTimeout(() => {
-        const nameInput = nameInputRef.current;
-        if (!nameInput) return;
-
-        nameInput.focus({ preventScroll: true });
-        nameInput.scrollIntoView({
-          behavior: "instant",
-          block: "center",
-        });
-      }, 100);
-    };
-
-    syncFromUrl();
-    window.addEventListener("hashchange", syncFromUrl);
-    return () => {
-      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
-      window.removeEventListener("hashchange", syncFromUrl);
-    };
-  }, []);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setState((previous) => ({ ...previous, [key]: value }));
@@ -162,57 +178,67 @@ export function DevisForm({
     subject: `Demande de devis CBT Habitat - ${state.name}`,
     body: emailLines.join("\n"),
   })}`;
+  const urlSync = (
+    <Suspense fallback={null}>
+      <DevisUrlSync nameInputRef={nameInputRef} setState={setState} />
+    </Suspense>
+  );
 
   if (prepared) {
     return (
-      <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10">
-        <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-          <Icon name="checkCircle" className="size-7" />
-        </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold text-ink">
-          Votre demande est prête
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-ink/65">
-          Aucun message n&apos;a encore été envoyé. Ouvrez votre messagerie,
-          relisez les informations, puis validez l&apos;envoi pour nous contacter.
-        </p>
+      <>
+        {urlSync}
+        <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10">
+          <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+            <Icon name="checkCircle" className="size-7" />
+          </span>
+          <h2 className="mt-6 font-display text-2xl font-semibold text-ink">
+            Votre demande est prête
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink/65">
+            Aucun message n&apos;a encore été envoyé. Ouvrez votre messagerie,
+            relisez les informations, puis validez l&apos;envoi pour nous contacter.
+          </p>
 
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={mailtoHref}
-            className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold tracking-tight text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-          >
-            Ouvrir ma messagerie
-            <Icon name="mail" className="size-4" />
-          </a>
-          <ButtonLink href={siteConfig.phoneHref} size="lg">
-            <Icon name="phone" className="size-4" />
-            {siteConfig.phone}
-          </ButtonLink>
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => {
-              setState(initialState);
-              setErrors({});
-              setPrepared(false);
-            }}
-          >
-            Modifier ma demande
-          </Button>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={mailtoHref}
+              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold tracking-tight text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            >
+              Ouvrir ma messagerie
+              <Icon name="mail" className="size-4" />
+            </a>
+            <ButtonLink href={siteConfig.phoneHref} size="lg">
+              <Icon name="phone" className="size-4" />
+              {siteConfig.phone}
+            </ButtonLink>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => {
+                setState(initialState);
+                setErrors({});
+                setPrepared(false);
+              }}
+            >
+              Modifier ma demande
+            </Button>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
-    >
-      <div className="flex items-start justify-between gap-4">
+    <>
+      {urlSync}
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
+      >
+        <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink">
             {title}
@@ -224,9 +250,9 @@ export function DevisForm({
         <span className="hidden rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand sm:inline-block">
           100% gratuit
         </span>
-      </div>
+        </div>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
             Nom complet <span className="text-brand">*</span>
@@ -423,9 +449,9 @@ export function DevisForm({
             </p>
           ) : null}
         </div>
-      </div>
+        </div>
 
-      <div className="mt-6">
+        <div className="mt-6">
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-ink/60">
           <input
             type="checkbox"
@@ -446,9 +472,9 @@ export function DevisForm({
             {errors.consent}
           </p>
         ) : null}
-      </div>
+        </div>
 
-      <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" size="lg" className="w-full sm:w-auto">
           Préparer mon e-mail
           <Icon name="send" className="size-4" />
@@ -457,7 +483,8 @@ export function DevisForm({
           <Icon name="shield" className="size-4 text-brand" />
           Vous validerez l&apos;envoi depuis votre messagerie.
         </p>
-      </div>
-    </form>
+        </div>
+      </form>
+    </>
   );
 }

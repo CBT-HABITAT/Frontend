@@ -22,14 +22,14 @@ export default function NotFound() {
             Retour à l&apos;accueil
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>
-          <ButtonLink href="/services" variant="outline" size="lg">
+          <ButtonLink href="/#services" variant="outline" size="lg">
             Voir nos services
           </ButtonLink>
         </div>
         <p className="mt-8 text-sm text-ink/50">
           Besoin d&apos;aide ?{" "}
           <Link
-            href="/contact#devis"
+            href="/#devis"
             className="font-semibold text-brand hover:underline"
           >
             Contactez-nous

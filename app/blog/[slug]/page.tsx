@@ -182,7 +182,7 @@ export default async function BlogPostPage({
                     </p>
                   </div>
                 </div>
-                <ButtonLink href="/contact#devis" variant="outline" size="md">
+                <ButtonLink href="/#devis" variant="outline" size="md">
                   Demander un conseil
                   <Icon name="arrowRight" className="size-4" />
                 </ButtonLink>
@@ -202,7 +202,7 @@ export default async function BlogPostPage({
                   <p className="mt-2 text-sm leading-relaxed text-white/65">
                     Diagnostic et devis gratuits, sans engagement.
                   </p>
-                  <ButtonLink href="/contact#devis" size="md" className="mt-5 w-full">
+                  <ButtonLink href="/#devis" size="md" className="mt-5 w-full">
                     Demander un devis
                     <Icon name="arrowRight" className="size-4" />
                   </ButtonLink>
