@@ -64,7 +64,7 @@ export default function ServicesPage() {
         }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/contact#devis" size="lg">
             Demander un devis gratuit
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>

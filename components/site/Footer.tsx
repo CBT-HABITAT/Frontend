@@ -118,7 +118,7 @@ export function Footer() {
               </p>
             </div>
             <ButtonLink
-              href="/contact"
+              href="/contact#devis"
               variant="primary"
               size="md"
               className="mt-6 w-full"

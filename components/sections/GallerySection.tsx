@@ -15,7 +15,7 @@ export function GallerySection() {
             description="Toutes ces photos viennent des chantiers que nous avons réalisés."
           />
           <ButtonLink
-            href="/contact"
+            href="/contact#devis"
             variant="outline"
             size="md"
             className="shrink-0"

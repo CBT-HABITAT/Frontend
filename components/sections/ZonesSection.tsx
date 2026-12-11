@@ -45,7 +45,7 @@ export function ZonesSection({
               </div>
             </div>
 
-            <ButtonLink href="/contact" size="md" className="mt-6">
+            <ButtonLink href="/contact#devis" size="md" className="mt-6">
               Vérifier ma zone d&apos;intervention
               <Icon name="arrowRight" className="size-4" />
             </ButtonLink>

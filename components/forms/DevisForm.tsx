@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
@@ -61,6 +61,49 @@ export function DevisForm({
   const [state, setState] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [prepared, setPrepared] = useState(false);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let focusTimer: number | undefined;
+
+    const syncFromUrl = () => {
+      const requestedServiceSlug = new URLSearchParams(
+        window.location.search,
+      ).get("service");
+      const requestedService = services.find(
+        (service) => service.slug === requestedServiceSlug,
+      );
+
+      if (requestedService) {
+        setState((current) =>
+          current.project === requestedService.title
+            ? current
+            : { ...current, project: requestedService.title },
+        );
+      }
+
+      if (window.location.hash !== "#devis" && !requestedService) return;
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
+
+      focusTimer = window.setTimeout(() => {
+        const nameInput = nameInputRef.current;
+        if (!nameInput) return;
+
+        nameInput.focus({ preventScroll: true });
+        nameInput.scrollIntoView({
+          behavior: "instant",
+          block: "center",
+        });
+      }, 100);
+    };
+
+    syncFromUrl();
+    window.addEventListener("hashchange", syncFromUrl);
+    return () => {
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer);
+      window.removeEventListener("hashchange", syncFromUrl);
+    };
+  }, []);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setState((previous) => ({ ...previous, [key]: value }));
@@ -190,6 +233,7 @@ export function DevisForm({
           </label>
           <input
             id="name"
+            ref={nameInputRef}
             name="name"
             type="text"
             autoComplete="name"
