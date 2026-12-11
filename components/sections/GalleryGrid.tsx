@@ -12,12 +12,17 @@ const navButtonClass =
 
 export function GalleryGrid() {
   const [openPhotoIndex, setOpenPhotoIndex] = useState<number | null>(null);
+  const [detailPhotoIndex, setDetailPhotoIndex] = useState<number | null>(null);
   const isOpen = openPhotoIndex !== null;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const detailDialogRef = useRef<HTMLDivElement>(null);
+  const detailCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const detailTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const closeGallery = useCallback(() => setOpenPhotoIndex(null), []);
+  const closeDetails = useCallback(() => setDetailPhotoIndex(null), []);
   const showPrev = useCallback(() => {
     setOpenPhotoIndex((current) =>
       current === null
@@ -84,26 +89,71 @@ export function GalleryGrid() {
     };
   }, [isOpen, closeGallery, showPrev, showNext]);
 
+  useEffect(() => {
+    if (detailPhotoIndex === null) return;
+
+    detailCloseButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDetails();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable =
+          detailDialogRef.current?.querySelectorAll<HTMLButtonElement>(
+            "button",
+          );
+        if (!focusable || focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      detailTriggerRef.current?.focus();
+    };
+  }, [detailPhotoIndex, closeDetails]);
+
   const activePhoto =
     openPhotoIndex === null ? null : realizationPhotos[openPhotoIndex];
   const activePhotoNumber = (openPhotoIndex ?? 0) + 1;
+  const detailPhoto =
+    detailPhotoIndex === null ? null : realizationPhotos[detailPhotoIndex];
 
   return (
     <>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {realizationPhotos.map((photo, index) => (
           <Reveal key={photo.src} delay={(index % 3) * 60}>
-            <button
-              type="button"
-              onClick={(event) => {
-                triggerRef.current = event.currentTarget;
-                setOpenPhotoIndex(index);
-              }}
-              aria-label={`Agrandir la photo ${index + 1} : ${photo.alt}`}
-              aria-haspopup="dialog"
-              className="group relative block w-full overflow-hidden rounded-3xl bg-ink/5 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              <span className="relative block aspect-[4/3] overflow-hidden">
+            <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <button
+                type="button"
+                onClick={(event) => {
+                  triggerRef.current = event.currentTarget;
+                  setOpenPhotoIndex(index);
+                }}
+                aria-label={`Agrandir : ${photo.title}`}
+                aria-haspopup="dialog"
+                className="relative block aspect-[4/3] w-full overflow-hidden bg-ink/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+              >
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -118,11 +168,94 @@ export function GalleryGrid() {
                 <span className="absolute bottom-4 right-4 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <Icon name="arrowUpRight" className="size-4" />
                 </span>
+              </button>
+              <span className="block p-5">
+                <span className="block font-display text-lg font-semibold text-ink">
+                  {photo.title}
+                </span>
+                <span className="mt-1.5 block min-h-10 text-sm leading-relaxed text-ink/60">
+                  {photo.description}
+                </span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      detailTriggerRef.current = event.currentTarget;
+                      setDetailPhotoIndex(index);
+                    }}
+                    aria-label={`Voir les détails de ${photo.title}`}
+                    aria-haspopup="dialog"
+                    className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  >
+                    Voir le détail
+                  <Icon
+                    name="arrowRight"
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                  />
+                  </button>
+                </span>
               </span>
-            </button>
+            </article>
           </Reveal>
         ))}
       </div>
+
+      {detailPhoto ? (
+        <div
+          ref={detailDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="realization-detail-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+          onClick={closeDetails}
+        >
+          <div
+            className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="relative aspect-[16/9] overflow-hidden bg-ink/5">
+              <Image
+                src={detailPhoto.src}
+                alt={detailPhoto.alt}
+                fill
+                sizes="(min-width: 768px) 672px, 100vw"
+                className="object-cover"
+              />
+              <button
+                ref={detailCloseButtonRef}
+                type="button"
+                onClick={closeDetails}
+                aria-label="Fermer le détail"
+                className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-ink/75 text-white backdrop-blur transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                <Icon name="x" className="size-5" />
+              </button>
+            </div>
+            <div className="p-6 sm:p-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                Réalisation toiture
+              </p>
+              <h2
+                id="realization-detail-title"
+                className="mt-2 font-display text-2xl font-semibold text-ink"
+              >
+                {detailPhoto.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">
+                {detailPhoto.description}
+              </p>
+              <div className="mt-6 rounded-2xl bg-cream p-5">
+                <h3 className="font-display text-sm font-semibold text-ink">
+                  Détail de l&apos;intervention
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                  {detailPhoto.details}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {isOpen && activePhoto ? (
         <div
@@ -185,8 +318,13 @@ export function GalleryGrid() {
                   className="object-contain drop-shadow-2xl"
                 />
               </div>
-              <figcaption className="mt-4 max-w-2xl px-2 text-center text-sm text-white/65">
-                {activePhoto.alt}
+              <figcaption className="mt-4 max-w-2xl px-2 text-center">
+                <span className="block font-display text-lg font-semibold text-white">
+                  {activePhoto.title}
+                </span>
+                <span className="mt-1 block text-sm text-white/65">
+                  {activePhoto.description}
+                </span>
               </figcaption>
             </figure>
 
