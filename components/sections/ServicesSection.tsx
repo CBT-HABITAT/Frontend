@@ -65,41 +65,34 @@ export function ServicesSection() {
               delay={(index % 3) * 80}
               className="h-full"
             >
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-[0_8px_24px_-18px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/35 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.45)] sm:p-7">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_8px_24px_-18px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.35)] sm:p-7">
                 <div
-                  className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-brand/5 blur-2xl transition-colors duration-300 group-hover:bg-brand/15"
-                  aria-hidden
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-brand/35 to-transparent"
+                  className="pointer-events-none absolute inset-x-7 top-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100"
                   aria-hidden
                 />
                 <div className="relative flex items-center justify-between">
-                  <span className="inline-flex size-14 items-center justify-center rounded-2xl border border-brand/10 bg-gradient-to-br from-brand-50 to-white text-brand shadow-sm transition-transform duration-300 group-hover:scale-105">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-white">
                     <Icon
                       name={service.icon}
-                      className="size-6 transition-transform duration-300 group-hover:rotate-[-4deg]"
+                      className="size-5"
                     />
                   </span>
-                  <span
-                    className="font-display text-5xl leading-none font-semibold tracking-tight text-ink/[0.06] transition-colors group-hover:text-brand/20"
-                    aria-hidden
-                  >
+                  <span className="rounded-full border border-ink/10 bg-cream px-3 py-1 font-display text-xs font-semibold tracking-[0.12em] text-ink/55 transition-colors group-hover:border-brand/20 group-hover:bg-brand-50 group-hover:text-brand">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="relative mt-6 font-display text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-brand">
+                <h3 className="relative mt-6 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-xl">
                   {service.title}
                 </h3>
-                <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-ink/65">
+                <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-ink/70">
                   {service.description}
                 </p>
                 <Link
                   href="/contact"
-                  className="relative mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4 text-sm font-semibold text-brand"
+                  className="relative mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4 text-sm font-semibold text-ink/70 transition-colors group-hover:text-brand"
                 >
                   <span>Demander un devis</span>
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-50 transition-colors group-hover:bg-brand group-hover:text-white">
+                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     <Icon name="arrowRight" className="size-4" />
                   </span>
                 </Link>
