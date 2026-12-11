@@ -12,7 +12,7 @@ export function GallerySection() {
           <SectionHeading
             eyebrow="Réalisations"
             title="Nos chantiers"
-            description="Un aperçu en images de nos travaux réalisés à Toulouse et dans les environs."
+            description="Découvrez nos travaux de couverture : préparation du support, pose des tuiles, reprise des faîtages et finitions."
           />
           <ButtonLink
             href="/#devis"
