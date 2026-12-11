@@ -35,7 +35,7 @@ export const siteConfig = {
     "https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9couverte+31670+Lab%C3%A8ge",
   googleReviewsUrl,
   googleReviewRating: "4,9",
-  googleReviewCount: 356,
+  googleReviewCount: 37,
   socials: [
     {
       label: "Facebook",
