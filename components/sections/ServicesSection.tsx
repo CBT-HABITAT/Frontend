@@ -88,7 +88,7 @@ export function ServicesSection() {
                   {service.description}
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact#devis"
                   className="relative mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4 text-sm font-semibold text-ink/70 transition-colors group-hover:text-brand"
                 >
                   <span>Demander un devis</span>

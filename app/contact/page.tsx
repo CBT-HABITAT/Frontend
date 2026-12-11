@@ -81,7 +81,10 @@ export default function ContactPage() {
 
       <TrustStrip />
 
-      <section className="pb-10 pt-16 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24">
+      <section
+        id="devis"
+        className="scroll-mt-24 pb-10 pt-16 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24"
+      >
         <Container>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
             <DevisForm />

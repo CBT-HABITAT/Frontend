@@ -77,7 +77,7 @@ export function Hero() {
                 +33 6 61 12 46 34
               </ButtonLink>
               <ButtonLink
-                href="/contact"
+                href="/contact#devis"
                 size="lg"
                 className="w-full sm:w-auto"
               >

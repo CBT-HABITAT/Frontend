@@ -74,7 +74,10 @@ export default async function ServicePage({
         image={{ src: service.image, alt: service.title }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink
+            href={`/contact?service=${service.slug}#devis`}
+            size="lg"
+          >
             Demander un devis
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>
@@ -117,7 +120,11 @@ export default async function ServicePage({
                 <p className="mt-1.5 text-sm text-ink/60">
                   Diagnostic et devis gratuits, sans engagement.
                 </p>
-                <ButtonLink href="/contact" size="md" className="mt-4 w-full">
+                <ButtonLink
+                  href={`/contact?service=${service.slug}#devis`}
+                  size="md"
+                  className="mt-4 w-full"
+                >
                   Demander un devis
                   <Icon name="arrowRight" className="size-4" />
                 </ButtonLink>

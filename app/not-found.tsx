@@ -29,7 +29,7 @@ export default function NotFound() {
         <p className="mt-8 text-sm text-ink/50">
           Besoin d&apos;aide ?{" "}
           <Link
-            href="/contact"
+            href="/contact#devis"
             className="font-semibold text-brand hover:underline"
           >
             Contactez-nous
