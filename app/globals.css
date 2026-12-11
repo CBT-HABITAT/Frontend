@@ -59,6 +59,14 @@
   .skip-link:focus {
     transform: translateY(0);
   }
+
+  .review-carousel-track {
+    scrollbar-width: none;
+  }
+
+  .review-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 html.js .reveal {

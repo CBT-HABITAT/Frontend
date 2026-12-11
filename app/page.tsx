@@ -21,8 +21,8 @@ export default function HomePage() {
       <StatsBar />
       <ServicesSection />
       <GallerySection />
-      <TestimonialsSection />
       <ProcessSection />
+      <TestimonialsSection />
       <CtaSection
         eyebrow="Contact & devis"
         title="Demandez votre devis gratuit"
