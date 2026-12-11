@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 export const metadata: Metadata = {
   title: "Mentions légales",
   description:
-    "Mentions légales du site CBT Habitat, entreprise de couverture et de rénovation énergétique à Labège, près de Toulouse.",
+    "Mentions légales du site CBT Habitat, entreprise de couverture à Labège, près de Toulouse.",
   alternates: { canonical: "/mentions-legales" },
   robots: { index: false, follow: true },
 };
@@ -58,7 +58,7 @@ const sections = [
     title: "Assurance & garanties",
     content: [
       "CBT Habitat est couvert par une assurance décennale pour ses travaux de couverture et de rénovation. Les attestations peuvent être communiquées sur demande avant le démarrage du chantier.",
-      "Nos artisans sont certifiés RGE, garantissant la qualité des travaux et l'éligibilité de certaines prestations aux aides à la rénovation énergétique.",
+      "Nos artisans disposent de la certification RGE. Les domaines couverts sont précisés dans les attestations disponibles sur demande.",
     ],
   },
 ];

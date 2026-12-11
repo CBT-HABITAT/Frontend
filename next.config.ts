@@ -15,6 +15,36 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/services/isolation-thermique",
+        destination: "/#services",
+        permanent: true,
+      },
+      {
+        source: "/services/renovation-facade",
+        destination: "/#services",
+        permanent: true,
+      },
+      {
+        source: "/services/panneaux-solaires",
+        destination: "/#services",
+        permanent: true,
+      },
+      {
+        source: "/services/electricite-mise-en-conformite",
+        destination: "/#services",
+        permanent: true,
+      },
+      {
+        source: "/services/traitement-humidite-ventilation",
+        destination: "/#services",
+        permanent: true,
+      },
+      {
+        source: "/services/renovation-toiture-couverture",
+        destination: "/?service=couverture#devis",
+        permanent: true,
+      },
+      {
         source: "/realisations/:path*",
         destination: "/#realisations",
         permanent: true,

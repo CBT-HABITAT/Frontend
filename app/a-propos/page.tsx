@@ -14,7 +14,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const metadata: Metadata = {
   title: "À propos de CBT Habitat",
   description:
-    "Découvrez CBT Habitat, entreprise de couverture et de rénovation énergétique à Labège, près de Toulouse. Artisans certifiés RGE, savoir-faire local et engagement durable.",
+    "Découvrez CBT Habitat, entreprise de couverture à Labège, près de Toulouse. Urgences, charpente, rénovation et zinguerie par des artisans locaux.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -45,7 +45,10 @@ const galleryImages = [
   { src: "/images/gallery-1.jpg", alt: "Toiture rénovée par CBT Habitat" },
   { src: "/images/gallery-6.jpg", alt: "Travaux de couverture et zinguerie" },
   { src: "/images/gallery-9.jpg", alt: "Couverture en ardoise" },
-  { src: "/images/service-solaire.jpg", alt: "Installation de panneaux solaires" },
+  {
+    src: "/images/realisations/toiture-22.webp",
+    alt: "Toiture en tuiles dans un environnement résidentiel",
+  },
 ];
 
 export default function AboutPage() {
@@ -59,7 +62,7 @@ export default function AboutPage() {
             <span className="text-brand">fiable.</span>
           </>
         }
-        description="CBT Habitat est une entreprise de couverture et de rénovation énergétique basée à Labège, au cœur de la région toulousaine. Notre mission : améliorer le confort et la performance de votre habitat."
+        description="CBT Habitat est une entreprise de couverture basée à Labège, au cœur de la région toulousaine. Nous intervenons sur tous types de travaux de toiture."
         breadcrumb={[
           { label: "Accueil", href: "/" },
           { label: "À propos" },
@@ -93,16 +96,15 @@ export default function AboutPage() {
               />
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink/70">
                 <p>
-                  CBT Habitat accompagne particuliers et professionnels dans
-                  l&apos;entretien, la rénovation et l&apos;amélioration
-                  énergétique de leur habitat. Basés à Labège, nous
-                  intervenons dans toute la région toulousaine et en Occitanie.
+                  CBT Habitat accompagne particuliers et professionnels pour
+                  leurs travaux de couverture, de charpente et de zinguerie.
+                  Basés à Labège, nous intervenons dans toute la région
+                  toulousaine et en Occitanie.
                 </p>
                 <p>
-                  Notre force&nbsp;: une équipe pluridisciplinaire capable
-                  d&apos;intervenir sur toute l&apos;enveloppe de votre maison
-                  — toiture, isolation, façade, ventilation, électricité et
-                  énergie solaire.
+                  Notre force&nbsp;: une équipe locale qui vous accompagne de
+                  la recherche de fuite aux travaux de couverture, de
+                  charpente, de nettoyage et de zinguerie.
                 </p>
                 <p>
                   Nous croyons qu&apos;un beau chantier est d&apos;abord un

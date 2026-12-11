@@ -115,7 +115,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Aides et rentabilité" },
       {
         type: "p",
-        text: "Selon votre projet et vos revenus, l'isolation des combles peut être soutenue par des dispositifs d'aide à la rénovation énergétique. Nous vous aidons à identifier les solutions éligibles et à constituer votre dossier.",
+        text: "Selon votre projet et vos revenus, l'isolation des combles peut être soutenue par des dispositifs d'aide à la rénovation énergétique. Vérifiez les conditions d'éligibilité auprès des organismes compétents avant d'engager les travaux.",
       },
       {
         type: "quote",
