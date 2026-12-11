@@ -47,14 +47,18 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={90}>
-            <h1 className="mt-7 font-display text-4xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-[4.2rem]">
-              Couvreur à <span className="text-brand">Balma et Toulouse</span> :
-              couverture, charpente et urgence fuite de toiture
+            <h1 className="mt-8 max-w-3xl font-hero text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+              <span className="block">
+                Couvreur à <span className="text-brand">Balma et Toulouse</span>
+              </span>
+              <span className="mt-2 block text-[0.72em] leading-[1.12] tracking-[-0.02em]">
+                Couverture, charpente et urgence fuite de toiture
+              </span>
             </h1>
           </Reveal>
 
           <Reveal delay={180}>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-7 max-w-2xl text-base leading-[1.75] text-white/80 sm:text-lg">
               Couverture, charpente, rénovation, nettoyage de toiture et
               zinguerie. Devis gratuit et intervention rapide en cas de fuite à
               Balma, Toulouse et alentours.
@@ -62,7 +66,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={260}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink
                 href={siteConfig.phoneHref}
                 variant="light"

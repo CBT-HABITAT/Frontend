@@ -62,17 +62,17 @@ export function ProcessSection() {
             description="De votre appel à la fin du chantier, en 4 étapes simples."
           />
 
-          <div className="flex w-fit items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5 backdrop-blur-sm">
+          <div className="flex w-fit items-center gap-6 rounded-2xl border border-white/15 bg-white/[0.07] px-6 py-5 backdrop-blur-sm">
             <div>
               <p className="font-display text-2xl font-semibold text-brand">4</p>
-              <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-white/50">
+              <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-white/70">
                 étapes claires
               </p>
             </div>
             <span className="h-9 w-px bg-white/10" aria-hidden />
             <div>
               <p className="font-display text-2xl font-semibold text-brand">1</p>
-              <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-white/50">
+              <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-white/70">
                 interlocuteur unique
               </p>
             </div>
@@ -86,41 +86,30 @@ export function ProcessSection() {
                 <>
                   <span
                     aria-hidden
-                    className="absolute left-8 top-8 hidden h-px w-[calc(100%+1.5rem)] -translate-y-1/2 bg-gradient-to-r from-brand/60 to-brand/10 lg:block"
+                    className="absolute left-7 top-7 hidden h-px w-[calc(100%+1.5rem)] -translate-y-1/2 bg-gradient-to-r from-brand/70 to-white/20 lg:block"
                   />
                   <span
                     aria-hidden
-                    className="absolute -bottom-8 left-8 h-8 w-px bg-gradient-to-b from-brand/40 to-brand/5 sm:hidden"
+                    className="absolute -bottom-8 left-7 h-8 w-px bg-gradient-to-b from-brand/50 to-brand/10 sm:hidden"
                   />
                 </>
               ) : null}
 
               <Reveal delay={index * 90} className="flex w-full flex-1 flex-col">
-                <div className="relative z-10 flex size-16 items-center justify-center rounded-2xl border border-brand/30 bg-ink shadow-[0_0_0_6px_var(--color-ink),0_12px_28px_-16px_rgba(253,120,1,0.7)]">
-                  <span
-                    className="absolute inset-2 rounded-xl bg-brand/10"
-                    aria-hidden
-                  />
-                  <span className="relative font-display text-xl font-semibold text-brand">
+                <div className="relative z-10 flex size-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_0_0_6px_var(--color-ink),0_12px_28px_-16px_rgba(253,120,1,0.7)]">
+                  <span className="font-display text-lg font-bold">
                     {step.number}
                   </span>
                 </div>
 
-                <div className="group relative mt-6 flex w-full flex-1 flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:bg-white/[0.07] hover:shadow-2xl hover:shadow-black/20">
-                  <span
-                    className="pointer-events-none absolute right-4 top-4 font-display text-6xl font-semibold leading-none text-white/[0.05] transition-colors duration-300 group-hover:text-brand/10"
-                    aria-hidden
-                  >
-                    {step.number}
-                  </span>
-
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand/15 text-brand">
+                <div className="group mt-6 flex w-full flex-1 flex-col rounded-3xl border border-white/70 bg-white p-6 text-left shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-xl hover:shadow-black/15">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
                     <Icon name={step.icon} className="size-5" />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-white">
+                  <h3 className="mt-5 font-display text-lg font-semibold text-ink">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">
                     {step.text}
                   </p>
                 </div>
