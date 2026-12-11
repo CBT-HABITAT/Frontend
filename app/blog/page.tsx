@@ -105,7 +105,7 @@ export default function BlogPage() {
 
       <CtaSection
         eyebrow="Besoin d'un conseil ?"
-        title="Une question sur votre toiture ou votre isolation ?"
+        title="Une question sur votre toiture ou nos services ?"
         description="Nos artisans vous répondent et vous accompagnent dans le choix des solutions adaptées à votre logement."
       />
     </>

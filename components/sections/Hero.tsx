@@ -74,7 +74,7 @@ export function Hero() {
                 className="w-full sm:w-auto"
               >
                 <Icon name="phone" className="size-4" />
-                +33 6 61 12 46 34
+                Appeler le {siteConfig.phone}
               </ButtonLink>
               <ButtonLink
                 href="/#devis"
@@ -88,6 +88,31 @@ export function Hero() {
                 />
               </ButtonLink>
             </div>
+            <a
+              href={siteConfig.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Voir les ${siteConfig.googleReviewCount} avis Google de CBT Habitat, note ${siteConfig.googleReviewRating} sur 5`}
+              className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-ink/55 px-4 py-3 text-left shadow-lg backdrop-blur transition-colors hover:bg-ink/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              <span aria-hidden className="flex gap-0.5 text-amber-400">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Icon key={index} name="star" className="size-4 fill-current" />
+                ))}
+              </span>
+              <span className="flex items-baseline gap-1.5 text-sm">
+                <span className="font-semibold text-white">
+                  {siteConfig.googleReviewRating}/5
+                </span>
+                <span className="text-white/75">
+                  · {siteConfig.googleReviewCount} avis Google
+                </span>
+              </span>
+              <Icon
+                name="arrowUpRight"
+                className="size-4 shrink-0 text-white/70"
+              />
+            </a>
           </Reveal>
         </div>
       </Container>

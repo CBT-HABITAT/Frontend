@@ -17,7 +17,7 @@ export const siteConfig = {
   legalName: "CBT Habitat",
   tagline: "Couvreur à Toulouse et en Occitanie",
   description:
-    "CBT Habitat, votre couvreur à Toulouse et en Occitanie : toiture, isolation thermique, façade, électricité, traitement de l'humidité et panneaux solaires. Artisans certifiés RGE, devis gratuit.",
+    "CBT Habitat, couvreur à Balma et Toulouse : urgence fuite, couverture, charpente, rénovation, nettoyage de toiture et zinguerie. Devis gratuit et intervention rapide.",
   url: "https://cbthabitat.fr",
   phone: "06 61 12 46 34",
   phoneHref: "tel:+33661124634",

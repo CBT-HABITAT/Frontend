@@ -4,7 +4,6 @@ import { Icon } from "@/components/ui/icons";
 import { DevisForm } from "@/components/forms/DevisForm";
 import { FaqSection } from "./FaqSection";
 import { ZonesSection } from "./ZonesSection";
-import { MapEmbed } from "@/components/site/MapEmbed";
 import { SocialLinks } from "@/components/site/SocialLinks";
 
 const contactFaq = [
@@ -59,117 +58,92 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
+          <div className="grid gap-8">
             <DevisForm />
 
-            <aside className="space-y-5">
-              <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white">
+            <aside>
+              <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
                 <div
                   className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand/25 blur-3xl"
                   aria-hidden
                 />
-                <div className="relative z-10">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
-                    Coordonnées
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-semibold">
-                    Parlons directement
-                  </h3>
-
-                  <div className="mt-5 space-y-4 text-sm text-white/70">
-                    <a
-                      href={siteConfig.phoneHref}
-                      className="flex items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-brand"
-                    >
-                      <Icon name="phone" className="size-4 text-brand" />
-                      {siteConfig.phone}
-                    </a>
-                    <a
-                      href={siteConfig.emailHref}
-                      className="flex items-center gap-3 transition-colors hover:text-white"
-                    >
-                      <Icon name="mail" className="size-4 text-brand" />
-                      {siteConfig.email}
-                    </a>
-                    <a
-                      href={siteConfig.mapsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-start gap-3 transition-colors hover:text-white"
-                    >
-                      <Icon
-                        name="mapPin"
-                        className="mt-0.5 size-4 shrink-0 text-brand"
-                      />
-                      <span>
-                        {siteConfig.address.street}
-                        <br />
-                        {siteConfig.address.postalCode} {siteConfig.address.city}
-                      </span>
-                    </a>
-                    <p className="flex items-center gap-3">
-                      <Icon name="clock" className="size-4 text-brand" />
-                      {siteConfig.hours}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-                    <span className="inline-flex items-center gap-2 text-xs font-medium text-white/80">
-                      <Icon name="shield" className="size-4 text-brand" />
-                      Certifié RGE
-                    </span>
-                    <SocialLinks />
-                  </div>
-                  <div className="mt-5 border-t border-white/10 pt-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
-                      Pourquoi nous choisir ?
-                    </p>
-                    <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
-                      {guarantees.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs leading-snug text-white/75"
-                        >
-                          <Icon
-                            name="check"
-                            className="mt-0.5 size-3.5 shrink-0 text-brand"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm">
-                <div className="flex items-start justify-between gap-3">
+                <div className="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-center">
                   <div>
-                    <p className="text-sm font-semibold text-ink">
-                      Notre atelier
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                      Coordonnées
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink/60">
-                      {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
-                      {siteConfig.address.city}
-                    </p>
+                    <h3 className="mt-2 font-display text-xl font-semibold">
+                      Parlons directement
+                    </h3>
+
+                    <div className="mt-5 grid gap-4 text-sm text-white/70 sm:grid-cols-2">
+                      <a
+                        href={siteConfig.phoneHref}
+                        className="flex items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-brand"
+                      >
+                        <Icon name="phone" className="size-4 shrink-0 text-brand" />
+                        {siteConfig.phone}
+                      </a>
+                      <a
+                        href={siteConfig.emailHref}
+                        className="flex items-center gap-3 transition-colors hover:text-white"
+                      >
+                        <Icon name="mail" className="size-4 shrink-0 text-brand" />
+                        {siteConfig.email}
+                      </a>
+                      <a
+                        href={siteConfig.mapsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-start gap-3 transition-colors hover:text-white"
+                      >
+                        <Icon
+                          name="mapPin"
+                          className="mt-0.5 size-4 shrink-0 text-brand"
+                        />
+                        <span>
+                          {siteConfig.address.street}
+                          <br />
+                          {siteConfig.address.postalCode} {siteConfig.address.city}
+                        </span>
+                      </a>
+                      <p className="flex items-center gap-3">
+                        <Icon name="clock" className="size-4 shrink-0 text-brand" />
+                        {siteConfig.hours}
+                      </p>
+                    </div>
                   </div>
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand">
-                    <Icon name="mapPin" className="size-5" />
-                  </span>
+
+                  <div className="border-t border-white/10 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 text-xs font-medium text-white/80">
+                        <Icon name="shield" className="size-4 text-brand" />
+                        Certifié RGE
+                      </span>
+                      <SocialLinks />
+                    </div>
+                    <div className="mt-5 border-t border-white/10 pt-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                        Pourquoi nous choisir ?
+                      </p>
+                      <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+                        {guarantees.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs leading-snug text-white/75"
+                          >
+                            <Icon
+                              name="check"
+                              className="mt-0.5 size-3.5 shrink-0 text-brand"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-4 aspect-video overflow-hidden rounded-2xl border border-ink/10 bg-ink/5">
-                  <MapEmbed loading="lazy" />
-                </div>
-                <a
-                  href={siteConfig.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-all hover:gap-3"
-                >
-                  Voir l&apos;itinéraire dans Google Maps
-                  <Icon name="arrowUpRight" className="size-4" />
-                </a>
               </div>
             </aside>
           </div>

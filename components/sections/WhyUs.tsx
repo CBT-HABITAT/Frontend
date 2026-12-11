@@ -18,14 +18,14 @@ const features = [
     text: "Des équipes qualifiées et formées en continu, pour des travaux durables.",
   },
   {
-    icon: "leaf",
-    title: "Expertise énergétique",
-    text: "Une approche globale de la rénovation pour plus de confort et d'économies.",
+    icon: "roof",
+    title: "Expertise toiture",
+    text: "Des solutions adaptées à votre couverture, de la réparation à la rénovation.",
   },
   {
     icon: "layers",
     title: "Solutions complètes",
-    text: "Toiture, isolation, façade, humidité : un seul interlocuteur pour tout.",
+    text: "De la recherche de fuite à la zinguerie et au nettoyage, nous prenons soin de votre toiture.",
   },
 ] as const;
 

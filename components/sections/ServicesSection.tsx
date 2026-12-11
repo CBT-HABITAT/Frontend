@@ -13,8 +13,8 @@ export function ServicesSection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Nos services"
-            title="Des solutions complètes pour votre habitat"
-            description="De la toiture à la rénovation énergétique, nos équipes vous accompagnent avec un interlocuteur unique à Balma, Toulouse et dans toute l'Occitanie."
+            title="Nos services de couverture à Balma et Toulouse"
+            description="De la simple tuile déplacée à la rénovation complète, nous nous occupons de votre toiture, du diagnostic jusqu'au nettoyage du chantier."
           />
           <ButtonLink
             href="/#devis"
@@ -38,12 +38,9 @@ export function ServicesSection() {
                   className="pointer-events-none absolute inset-x-7 top-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100"
                   aria-hidden
                 />
-                <div className="relative flex items-center justify-between">
+                <div className="relative flex items-center">
                   <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-white">
                     <Icon name={service.icon} className="size-5" />
-                  </span>
-                  <span className="rounded-full border border-ink/10 bg-cream px-3 py-1 font-display text-xs font-semibold tracking-[0.12em] text-ink/55 transition-colors group-hover:border-brand/20 group-hover:bg-brand-50 group-hover:text-brand">
-                    {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="relative mt-6 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-xl">
