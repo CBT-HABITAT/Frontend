@@ -5,6 +5,8 @@
     "Segoe UI", sans-serif;
   --font-display: var(--font-sora), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  --font-hero: var(--font-barlow-condensed), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
 
   --color-ink: #0f2a33;
   --color-ink-800: #16343d;
