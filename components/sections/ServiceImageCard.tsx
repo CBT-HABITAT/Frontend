@@ -7,7 +7,7 @@ export function ServiceImageCard({ service }: { service: Service }) {
   const curveId = `service-card-curve-${service.slug}`;
 
   return (
-    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-[0_12px_32px_-22px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.35)] sm:min-h-80 sm:flex-row">
+    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-[0_12px_32px_-22px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.35)] sm:min-h-64 sm:flex-row">
       <div className="relative z-10 order-2 h-36 w-full overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:order-none sm:h-full sm:w-[42%]">
         <Image
           src={service.image}
@@ -35,7 +35,7 @@ export function ServiceImageCard({ service }: { service: Service }) {
         style={{ clipPath: `url(#${curveId})` }}
       />
 
-      <div className="relative z-30 flex w-full flex-1 flex-col items-start bg-white p-5 sm:w-[68%] sm:flex-none sm:bg-transparent sm:p-5 lg:p-6">
+      <div className="relative z-30 flex w-full flex-1 flex-col items-start bg-white p-5 sm:w-[68%] sm:flex-none sm:bg-transparent sm:p-5 lg:p-6 lg:pb-5">
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-white sm:size-14">
           <Icon name={service.icon} className="size-5 sm:size-6" />
         </span>
@@ -47,7 +47,7 @@ export function ServiceImageCard({ service }: { service: Service }) {
         </p>
         <Link
           href={`/services/${service.slug}`}
-          className="mt-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand/10 px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:text-sm"
+          className="mt-5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand/10 px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:text-sm"
         >
           En savoir plus
           <Icon
