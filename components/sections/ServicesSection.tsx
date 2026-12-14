@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ServiceCard } from "@/components/sections/ServiceCard";
+import { ServiceImageCard } from "@/components/sections/ServiceImageCard";
 import { services } from "@/lib/services";
 
 export function ServicesSection() {
@@ -37,7 +37,7 @@ export function ServicesSection() {
                   : "h-full lg:col-span-2"
               }
             >
-              <ServiceCard service={service} />
+              <ServiceImageCard service={service} />
             </Reveal>
           ))}
         </div>

@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ServiceCard } from "@/components/sections/ServiceCard";
+import { ServiceImageCard } from "@/components/sections/ServiceImageCard";
 import { services, type Service } from "@/lib/services";
 
 export function ServiceDetails({ service }: { service: Service }) {
@@ -20,11 +20,11 @@ export function ServiceDetails({ service }: { service: Service }) {
         </div>
 
         <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-2">
-          <div className="rounded-3xl border border-ink/10 bg-cream/60 p-6 sm:p-8">
+          <div className="rounded-3xl border border-ink/10 bg-cream/60 p-6 sm:p-8 lg:flex lg:flex-col">
             <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">
               Ce que comprend l&apos;intervention
             </h2>
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-6 space-y-4 lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:space-y-0">
               {service.includes.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink/70">
                   <Icon
@@ -101,7 +101,7 @@ export function OtherServices({
           {otherServices.map((service, index) => (
             <li key={service.slug} className="h-full">
               <Reveal className="h-full" delay={(index % 2) * 80}>
-                <ServiceCard service={service} />
+                <ServiceImageCard service={service} />
               </Reveal>
             </li>
           ))}
