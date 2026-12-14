@@ -1,56 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { siteConfig } from "@/lib/site";
 import { Icon } from "@/components/ui/icons";
 
+function subscribeToScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  window.addEventListener("resize", callback);
+  return () => {
+    window.removeEventListener("scroll", callback);
+    window.removeEventListener("resize", callback);
+  };
+}
+
+function getScrollSnapshot() {
+  const hero = document.querySelector<HTMLElement>("[data-hide-floating-call]");
+  if (!hero) return true;
+
+  const nextSection = hero.nextElementSibling;
+  if (!(nextSection instanceof HTMLElement)) return window.scrollY > 0;
+
+  return nextSection.getBoundingClientRect().top <= window.innerHeight;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function FloatingCallButton() {
-  const pathname = usePathname();
-  const [visibility, setVisibility] = useState({ pathname: "", show: false });
-  const show = visibility.pathname === pathname && visibility.show;
-
-  useEffect(() => {
-    const heroSections = document.querySelectorAll<HTMLElement>(
-      "[data-hide-floating-call]",
-    );
-
-    if (heroSections.length === 0) {
-      const frame = requestAnimationFrame(() =>
-        setVisibility({ pathname, show: true }),
-      );
-      return () => cancelAnimationFrame(frame);
-    }
-
-    const intersectingSections = new Set<Element>();
-    let active = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            intersectingSections.add(entry.target);
-          } else {
-            intersectingSections.delete(entry.target);
-          }
-        });
-
-        if (active) {
-          setVisibility({
-            pathname,
-            show: intersectingSections.size === 0,
-          });
-        }
-      },
-      { threshold: 0 },
-    );
-
-    heroSections.forEach((section) => observer.observe(section));
-    return () => {
-      active = false;
-      observer.disconnect();
-    };
-  }, [pathname]);
-
+  const show = useSyncExternalStore(
+    subscribeToScroll,
+    getScrollSnapshot,
+    getServerSnapshot,
+  );
   if (!show) return null;
 
   return (
