@@ -30,9 +30,11 @@ type FormErrors = Partial<Record<keyof FormState, string>>;
 function DevisUrlSync({
   nameInputRef,
   setState,
+  defaultServiceSlug,
 }: {
   nameInputRef: RefObject<HTMLInputElement | null>;
   setState: Dispatch<SetStateAction<FormState>>;
+  defaultServiceSlug?: string;
 }) {
   const searchParams = useSearchParams();
   const requestedServiceSlug = searchParams.get("service");
@@ -59,12 +61,16 @@ function DevisUrlSync({
       const requestedService = services.find(
         (service) => service.slug === requestedServiceSlug,
       );
+      const defaultService = services.find(
+        (service) => service.slug === defaultServiceSlug,
+      );
+      const selectedService = requestedService ?? defaultService;
 
-      if (requestedService) {
+      if (selectedService) {
         setState((current) =>
-          current.project === requestedService.title
+          current.project === selectedService.title
             ? current
-            : { ...current, project: requestedService.title },
+            : { ...current, project: selectedService.title },
         );
       }
 
@@ -98,7 +104,7 @@ function DevisUrlSync({
       window.removeEventListener("hashchange", syncFromUrl);
       document.removeEventListener("click", handleDocumentClick);
     };
-  }, [nameInputRef, requestedServiceSlug, setState]);
+  }, [defaultServiceSlug, nameInputRef, requestedServiceSlug, setState]);
 
   return null;
 }
@@ -113,6 +119,11 @@ const initialState: FormState = {
   message: "",
   consent: false,
 };
+
+function getInitialState(serviceSlug?: string): FormState {
+  const service = services.find((item) => item.slug === serviceSlug);
+  return service ? { ...initialState, project: service.title } : initialState;
+}
 
 const callTimes = [
   "8h – 10h",
@@ -132,15 +143,19 @@ type DevisFormProps = {
   variant?: "standard" | "compact";
   title?: string;
   description?: string;
+  serviceSlug?: string;
 };
 
 export function DevisForm({
   variant = "standard",
   title = "Décrivez-nous votre projet",
   description = "Réponse sous 24h ouvrées. Devis gratuit et sans engagement.",
+  serviceSlug,
 }: DevisFormProps) {
   const compact = variant === "compact";
-  const [state, setState] = useState<FormState>(initialState);
+  const [state, setState] = useState<FormState>(() =>
+    getInitialState(serviceSlug),
+  );
   const [errors, setErrors] = useState<FormErrors>({});
   const [prepared, setPrepared] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -204,7 +219,11 @@ export function DevisForm({
   })}`;
   const urlSync = (
     <Suspense fallback={null}>
-      <DevisUrlSync nameInputRef={nameInputRef} setState={setState} />
+      <DevisUrlSync
+        nameInputRef={nameInputRef}
+        setState={setState}
+        defaultServiceSlug={serviceSlug}
+      />
     </Suspense>
   );
 
@@ -241,7 +260,7 @@ export function DevisForm({
               variant="outline"
               size="lg"
               onClick={() => {
-                setState(initialState);
+                setState(getInitialState(serviceSlug));
                 setErrors({});
                 setPrepared(false);
               }}

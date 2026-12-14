@@ -31,7 +31,11 @@ const steps = [
   },
 ] as const;
 
-export function ProcessSection() {
+export function ProcessSection({ serviceSlug }: { serviceSlug?: string } = {}) {
+  const quoteHref = serviceSlug
+    ? `/?${new URLSearchParams({ service: serviceSlug })}#devis`
+    : "/#devis";
+
   return (
     <section
       id="methode"
@@ -119,7 +123,7 @@ export function ProcessSection() {
         </ol>
 
         <div className="mt-14 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <ButtonLink href="/#devis" size="lg">
+          <ButtonLink href={quoteHref} size="lg">
             Demander un devis gratuit
             <Icon name="arrowRight" className="size-4" />
           </ButtonLink>

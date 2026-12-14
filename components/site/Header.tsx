@@ -10,6 +10,23 @@ import { Icon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
+import { services } from "@/lib/services";
+
+const serviceMenuOrder = [
+  "couverture",
+  "zinguerie",
+  "charpente",
+  "urgence-fuite-toiture",
+  "nettoyage-toiture",
+];
+const menuServices = [...services].sort((left, right) => {
+  const leftOrder = serviceMenuOrder.indexOf(left.slug);
+  const rightOrder = serviceMenuOrder.indexOf(right.slug);
+  return (
+    (leftOrder === -1 ? serviceMenuOrder.length : leftOrder) -
+    (rightOrder === -1 ? serviceMenuOrder.length : rightOrder)
+  );
+});
 
 function subscribeToHash(callback: () => void) {
   window.addEventListener("hashchange", callback);
@@ -46,6 +63,8 @@ export function Header() {
   // closes it without an effect that resets state.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
+  const [desktopServicesDismissed, setDesktopServicesDismissed] =
+    useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHomeHref, setActiveHomeHref] = useState("/");
 
@@ -95,7 +114,9 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) =>
-    pathname === "/"
+    href === "/#services" && pathname.startsWith("/services/")
+      ? true
+      : pathname === "/"
       ? activeHomeHref === href
       : isActivePath(pathname, hash, href);
 
@@ -144,12 +165,31 @@ export function Header() {
         <Container className="flex h-[72px] items-center justify-between gap-4">
           <Logo compact />
 
-          <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+          <nav
+            aria-label="Navigation principale"
+            className="hidden h-full lg:flex"
+          >
+            <ul className="flex h-full items-center gap-1">
               {siteConfig.nav.map((item) => {
                 const active = isActive(item.href);
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    className={cn(
+                      "flex h-full items-center",
+                      item.href === "/#services" && "group relative",
+                    )}
+                    onMouseEnter={
+                      item.href === "/#services"
+                        ? () => setDesktopServicesDismissed(false)
+                        : undefined
+                    }
+                    onFocusCapture={
+                      item.href === "/#services"
+                        ? () => setDesktopServicesDismissed(false)
+                        : undefined
+                    }
+                  >
                     <Link
                       href={item.href}
                       className={cn(
@@ -160,10 +200,74 @@ export function Header() {
                       )}
                     >
                       {item.label}
+                      {item.href === "/#services" ? (
+                        <Icon
+                          name="chevronDown"
+                          className={cn(
+                            "ml-1 inline-block size-3 transition-transform duration-200",
+                            !desktopServicesDismissed &&
+                              "group-hover:-rotate-180 group-focus-within:-rotate-180",
+                          )}
+                        />
+                      ) : null}
                       {active ? (
                         <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand" />
                       ) : null}
                     </Link>
+                    {item.href === "/#services" ? (
+                      <div
+                        className={cn(
+                          "absolute left-0 top-full z-50 mt-px w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-ink/10 bg-white p-3 shadow-2xl transition-all before:absolute before:-top-px before:left-0 before:h-px before:w-full before:content-['']",
+                          desktopServicesDismissed
+                            ? "invisible translate-y-2 opacity-0"
+                            : "invisible translate-y-2 opacity-0 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
+                        )}
+                      >
+                        <ul className="grid grid-cols-2 gap-1">
+                          {menuServices.map((service, index) => (
+                            <li
+                              key={service.slug}
+                              className={
+                                index === menuServices.length - 1
+                                  ? "col-span-2"
+                                  : undefined
+                              }
+                            >
+                              <Link
+                                href={`/services/${service.slug}`}
+                                onClick={() =>
+                                  setDesktopServicesDismissed(true)
+                                }
+                                className="group/service flex h-full gap-3 rounded-xl p-3 transition-colors hover:bg-cream focus-visible:bg-cream focus-visible:outline-none"
+                              >
+                                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand transition-colors group-hover/service:bg-brand group-hover/service:text-white">
+                                  <Icon
+                                    name={service.icon}
+                                    className="size-4"
+                                  />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block text-[13px] font-semibold leading-snug text-ink">
+                                    {service.title}
+                                  </span>
+                                  <span className="mt-1 line-clamp-2 block text-[11px] leading-relaxed text-ink/55">
+                                    {service.short}
+                                  </span>
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <Link
+                          href="/#services"
+                          onClick={() => setDesktopServicesDismissed(true)}
+                          className="mt-2 flex items-center justify-center gap-2 border-t border-ink/10 pt-3 text-xs font-semibold text-ink/70 transition-colors hover:text-brand"
+                        >
+                          Voir toutes les prestations
+                          <Icon name="arrowRight" className="size-3.5" />
+                        </Link>
+                      </div>
+                    ) : null}
                   </li>
                 );
               })}
@@ -239,6 +343,25 @@ export function Header() {
                       {item.label}
                       <Icon name="arrowUpRight" className="size-4 opacity-60" />
                     </Link>
+                    {item.href === "/#services" ? (
+                      <ul className="mb-2 ml-4 border-l border-ink/10 pl-3">
+                        {menuServices.map((service) => (
+                          <li key={service.slug}>
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="block rounded-lg px-3 py-2 transition-colors hover:bg-white"
+                            >
+                              <span className="block text-sm font-medium text-ink/75">
+                                {service.title}
+                              </span>
+                              <span className="mt-0.5 block text-xs text-ink/50">
+                                {service.short}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ul>

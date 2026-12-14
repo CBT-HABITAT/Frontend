@@ -22,7 +22,7 @@ export function Footer() {
         aria-hidden
       />
 
-      <Container className="relative py-16 lg:py-20">
+      <Container className="relative pt-16 pb-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.8fr_0.7fr_1.05fr]">
           <div>
             <div className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-lg shadow-black/20">
@@ -50,7 +50,7 @@ export function Footer() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href="/#services"
+                    href={`/services/${service.slug}`}
                     className="text-white/70 transition-colors hover:text-brand"
                   >
                     {service.navTitle}

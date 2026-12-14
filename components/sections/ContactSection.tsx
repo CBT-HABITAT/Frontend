@@ -36,7 +36,13 @@ const guarantees = [
   "Un interlocuteur unique",
 ];
 
-export function ContactSection() {
+export function ContactSection({
+  serviceSlug,
+  showSupplementarySections = true,
+}: {
+  serviceSlug?: string;
+  showSupplementarySections?: boolean;
+} = {}) {
   return (
     <>
       <section
@@ -59,7 +65,7 @@ export function ContactSection() {
           </div>
 
           <div className="grid gap-8">
-            <DevisForm />
+            <DevisForm serviceSlug={serviceSlug} />
 
             <aside>
               <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
@@ -150,13 +156,16 @@ export function ContactSection() {
         </Container>
       </section>
 
-      <ZonesSection className="pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-16" />
-
-      <FaqSection
-        items={contactFaq}
-        title="Avant de nous contacter"
-        description="Quelques réponses utiles pour préparer votre demande et gagner du temps."
-      />
+      {showSupplementarySections ? (
+        <>
+          <ZonesSection className="pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-16" />
+          <FaqSection
+            items={contactFaq}
+            title="Avant de nous contacter"
+            description="Quelques réponses utiles pour préparer votre demande et gagner du temps."
+          />
+        </>
+      ) : null}
     </>
   );
 }

@@ -55,7 +55,7 @@ export const siteConfig = {
   ] satisfies Social[],
   nav: [
     { label: "Accueil", href: "/" },
-    { label: "Services", href: "/#services" },
+    { label: "Prestations", href: "/#services" },
     { label: "Réalisations", href: "/#realisations" },
     { label: "Contact", href: "/#devis" },
   ] satisfies NavItem[],
