@@ -13,6 +13,7 @@ type Props = {
 
 export function Reveal({ children, className, delay = 0, style }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const transitionDelay = Math.max(0, Math.min(delay, 220));
 
   useEffect(() => {
     const element = ref.current;
@@ -32,7 +33,7 @@ export function Reveal({ children, className, delay = 0, style }: Props) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.15, rootMargin: "0px 0px -32px 0px" },
     );
 
     observer.observe(element);
@@ -45,7 +46,7 @@ export function Reveal({ children, className, delay = 0, style }: Props) {
       className={cn("reveal", className)}
       style={{
         ...style,
-        ...(delay ? { transitionDelay: `${delay}ms` } : {}),
+        ...(transitionDelay ? { transitionDelay: `${transitionDelay}ms` } : {}),
       }}
     >
       {children}
