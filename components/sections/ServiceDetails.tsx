@@ -90,7 +90,7 @@ export function OtherServices({
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Nos autres prestations
+            Nos autres services
           </p>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl">
             Découvrez nos autres services de toiture

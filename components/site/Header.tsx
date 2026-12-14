@@ -263,7 +263,7 @@ export function Header() {
                           onClick={() => setDesktopServicesDismissed(true)}
                           className="mt-2 flex items-center justify-center gap-2 border-t border-ink/10 pt-3 text-xs font-semibold text-ink/70 transition-colors hover:text-brand"
                         >
-                          Voir toutes les prestations
+                          Voir tous les services
                           <Icon name="arrowRight" className="size-3.5" />
                         </Link>
                       </div>
