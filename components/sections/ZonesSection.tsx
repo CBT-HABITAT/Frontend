@@ -26,7 +26,10 @@ export function ZonesSection({
               description="Nos équipes se déplacent à Toulouse, Labège, Balma, Ramonville, Castanet, Blagnac, Colomiers, Muret et dans toute la région."
             />
 
-            <div className="mt-7 flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5 shadow-sm">
+            <Reveal
+              delay={70}
+              className="mt-7 flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5 shadow-sm"
+            >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand">
                 <Icon name="mapPin" className="size-5" />
               </span>
@@ -43,12 +46,14 @@ export function ZonesSection({
                 </a>
                 <p className="mt-1 text-ink/50">{siteConfig.hours}</p>
               </div>
-            </div>
+            </Reveal>
 
-            <ButtonLink href="/#devis" size="md" className="mt-6">
-              Vérifier ma zone d&apos;intervention
-              <Icon name="arrowRight" className="size-4" />
-            </ButtonLink>
+            <Reveal delay={140} className="mt-6 inline-flex">
+              <ButtonLink href="/#devis" size="md">
+                Vérifier ma zone d&apos;intervention
+                <Icon name="arrowRight" className="size-4" />
+              </ButtonLink>
+            </Reveal>
           </div>
 
           <Reveal className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-xl shadow-ink/20 sm:p-8">

@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { ReviewsCarousel, type GoogleReview } from "./ReviewsCarousel";
 import { siteConfig } from "@/lib/site";
 
@@ -31,7 +32,7 @@ export function TestimonialsSection() {
   return (
     <section id="avis" className="bg-white py-20 sm:py-24 lg:py-28">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
             Avis de nos clients
           </p>
@@ -41,10 +42,10 @@ export function TestimonialsSection() {
           <p className="mt-3 text-base leading-relaxed text-ink/65 sm:text-lg">
             Sur votre couvreur à Toulouse et en Occitanie
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-stretch lg:gap-8">
-          <div className="flex flex-col items-center rounded-3xl border border-ink/10 bg-cream px-6 py-7 text-center">
+          <Reveal className="flex flex-col items-center rounded-3xl border border-ink/10 bg-cream px-6 py-7 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink">
               Excellent
             </p>
@@ -82,12 +83,14 @@ export function TestimonialsSection() {
               Voir tous les avis
               <Icon name="arrowUpRight" className="size-4" />
             </a>
-          </div>
+          </Reveal>
 
-          <ReviewsCarousel
-            reviews={reviews}
-            googleReviewsUrl={siteConfig.googleReviewsUrl}
-          />
+          <Reveal className="min-w-0" delay={100}>
+            <ReviewsCarousel
+              reviews={reviews}
+              googleReviewsUrl={siteConfig.googleReviewsUrl}
+            />
+          </Reveal>
         </div>
       </Container>
     </section>

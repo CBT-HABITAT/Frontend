@@ -5,6 +5,7 @@ import { DevisForm } from "@/components/forms/DevisForm";
 import { FaqSection } from "./FaqSection";
 import { ZonesSection } from "./ZonesSection";
 import { SocialLinks } from "@/components/site/SocialLinks";
+import { Reveal } from "@/components/ui/Reveal";
 
 const contactFaq = [
   {
@@ -49,28 +50,39 @@ export function ContactSection({
     <>
       <section
         id="devis"
-        className="scroll-mt-24 bg-cream/60 py-20 sm:py-24 lg:py-28"
+        className="scroll-mt-24 bg-cream/60 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16"
       >
         <Container>
           <div className="mb-10 max-w-3xl">
-            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
-              <span className="h-px w-6 bg-brand" />
-              Contact & devis
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">
-              Parlons de votre projet
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/65 sm:text-lg">
-              Décrivez-nous votre besoin : un conseiller vous recontacte sous
-              24h ouvrées pour une première analyse et un devis gratuit.
-            </p>
+            <Reveal>
+              <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+                <span className="h-px w-6 bg-brand" />
+                Contact & devis
+              </p>
+            </Reveal>
+            <Reveal delay={70}>
+              <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">
+                Parlons de votre projet
+              </h2>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="mt-4 text-base leading-relaxed text-ink/65 sm:text-lg">
+                Décrivez-nous votre besoin : un conseiller vous recontacte sous
+                24h ouvrées pour une première analyse et un devis gratuit.
+              </p>
+            </Reveal>
           </div>
 
           <div className="grid gap-8">
-            <DevisForm serviceSlug={serviceSlug} />
+            <Reveal>
+              <DevisForm serviceSlug={serviceSlug} />
+            </Reveal>
 
             <aside>
-              <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
+              <Reveal
+                delay={80}
+                className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8"
+              >
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
                 <div
                   className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand/25 blur-3xl"
@@ -136,23 +148,25 @@ export function ContactSection({
                         Pourquoi nous choisir ?
                       </p>
                       <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
-                        {guarantees.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs leading-snug text-white/75"
-                          >
-                            <Icon
-                              name="check"
-                              className="mt-0.5 size-3.5 shrink-0 text-brand"
-                            />
-                            {item}
+                        {guarantees.map((item, index) => (
+                          <li key={item}>
+                            <Reveal
+                              className="flex items-start gap-2 text-xs leading-snug text-white/75"
+                              delay={(index % 4) * 60}
+                            >
+                              <Icon
+                                name="check"
+                                className="mt-0.5 size-3.5 shrink-0 text-brand"
+                              />
+                              {item}
+                            </Reveal>
                           </li>
                         ))}
                       </ul>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </aside>
           </div>
         </Container>
@@ -160,7 +174,7 @@ export function ContactSection({
 
       {showSupplementarySections ? (
         <>
-          <ZonesSection className="pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-16" />
+          <ZonesSection className="pb-12 pt-8 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-16" />
           {showFaqSection ? (
             <FaqSection
               items={contactFaq}
