@@ -25,7 +25,10 @@ export function PageHero({
   children,
 }: Props) {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section
+      data-hide-floating-call
+      className="relative overflow-hidden bg-ink text-white"
+    >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
       <div
         className="pointer-events-none absolute -right-32 top-0 size-[30rem] rounded-full bg-brand/20 blur-[120px]"
