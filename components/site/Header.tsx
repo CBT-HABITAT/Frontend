@@ -13,11 +13,11 @@ import { SocialLinks } from "./SocialLinks";
 import { services } from "@/lib/services";
 
 const serviceMenuOrder = [
-  "couverture",
-  "zinguerie",
-  "charpente",
   "urgence-fuite-toiture",
+  "couverture",
+  "charpente",
   "nettoyage-toiture",
+  "zinguerie",
 ];
 const menuServices = [...services].sort((left, right) => {
   const leftOrder = serviceMenuOrder.indexOf(left.slug);
