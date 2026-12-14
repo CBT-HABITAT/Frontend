@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 
 type Props = {
   eyebrow?: string;
@@ -19,7 +20,7 @@ export function SectionHeading({
   className,
 }: Props) {
   return (
-    <div
+    <Reveal
       className={cn(
         "max-w-2xl",
         align === "center" && "mx-auto text-center",
@@ -55,6 +56,6 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

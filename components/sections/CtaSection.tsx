@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 
 type Props = {
   eyebrow?: string;
@@ -19,7 +20,7 @@ export function CtaSection({
   className,
 }: Props) {
   return (
-    <section className={cn("py-20 sm:py-24", className)}>
+    <section className={cn("pt-12 pb-6 sm:pt-16 sm:pb-8", className)}>
       <Container>
         <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white sm:px-10 sm:py-14 lg:px-16">
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
@@ -33,7 +34,7 @@ export function CtaSection({
           />
 
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
                 <span className="h-px w-6 bg-brand" />
                 {eyebrow}
@@ -44,9 +45,12 @@ export function CtaSection({
               <p className="mt-4 text-base leading-relaxed text-white/70">
                 {description}
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Reveal
+              className="flex flex-col gap-3 sm:flex-row lg:flex-col"
+              delay={100}
+            >
               <ButtonLink href="/#devis" size="lg" className="w-full sm:w-auto">
                 Demander un devis gratuit
                 <Icon
@@ -63,14 +67,19 @@ export function CtaSection({
                 <Icon name="phone" className="size-4" />
                 {siteConfig.phone}
               </ButtonLink>
-            </div>
+            </Reveal>
           </div>
 
           <ul className="relative z-10 mt-10 grid gap-3 border-t border-white/10 pt-6 text-sm text-white/70 sm:grid-cols-2 lg:grid-cols-4">
-            {siteConfig.trust.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <Icon name="checkCircle" className="size-4 text-brand" />
-                {item}
+            {siteConfig.trust.map((item, index) => (
+              <li key={item}>
+                <Reveal
+                  className="flex items-center gap-2"
+                  delay={(index % 4) * 70}
+                >
+                  <Icon name="checkCircle" className="size-4 text-brand" />
+                  {item}
+                </Reveal>
               </li>
             ))}
           </ul>

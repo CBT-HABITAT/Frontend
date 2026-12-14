@@ -95,29 +95,36 @@ export default function AboutPage() {
                 title="Un acteur local de la rénovation"
               />
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink/70">
-                <p>
-                  CBT Habitat accompagne particuliers et professionnels pour
-                  leurs travaux de couverture, de charpente et de zinguerie.
-                  Basés à Labège, nous intervenons dans toute la région
-                  toulousaine et en Occitanie.
-                </p>
-                <p>
-                  Notre force&nbsp;: une équipe locale qui vous accompagne de
-                  la recherche de fuite aux travaux de couverture, de
-                  charpente, de nettoyage et de zinguerie.
-                </p>
-                <p>
-                  Nous croyons qu&apos;un beau chantier est d&apos;abord un
-                  chantier bien préparé. Chaque projet démarre par un
-                  diagnostic honnête et un devis détaillé, sans mauvaise
-                  surprise.
-                </p>
+                <Reveal>
+                  <p>
+                    CBT Habitat accompagne particuliers et professionnels pour
+                    leurs travaux de couverture, de charpente et de zinguerie.
+                    Basés à Labège, nous intervenons dans toute la région
+                    toulousaine et en Occitanie.
+                  </p>
+                </Reveal>
+                <Reveal delay={70}>
+                  <p>
+                    Notre force&nbsp;: une équipe locale qui vous accompagne de
+                    la recherche de fuite aux travaux de couverture, de
+                    charpente, de nettoyage et de zinguerie.
+                  </p>
+                </Reveal>
+                <Reveal delay={140}>
+                  <p>
+                    Nous croyons qu&apos;un beau chantier est d&apos;abord un
+                    chantier bien préparé. Chaque projet démarre par un
+                    diagnostic honnête et un devis détaillé, sans mauvaise
+                    surprise.
+                  </p>
+                </Reveal>
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
-                {siteConfig.stats.map((stat) => (
-                  <div
+                {siteConfig.stats.map((stat, index) => (
+                  <Reveal
                     key={stat.label}
+                    delay={(index % 4) * 70}
                     className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm"
                   >
                     <p className="font-display text-3xl font-semibold text-ink">
@@ -126,16 +133,17 @@ export default function AboutPage() {
                     <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/50">
                       {stat.label}
                     </p>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
 
-            <Reveal className="space-y-4">
+            <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                {galleryImages.map((image) => (
-                  <div
+                {galleryImages.map((image, index) => (
+                  <Reveal
                     key={image.src}
+                    delay={(index % 4) * 70}
                     className="relative aspect-square overflow-hidden rounded-2xl"
                   >
                     <Image
@@ -145,11 +153,11 @@ export default function AboutPage() {
                       sizes="(min-width: 1024px) 22vw, 45vw"
                       className="object-cover"
                     />
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl bg-ink p-6 text-white">
+              <Reveal className="relative overflow-hidden rounded-2xl bg-ink p-6 text-white">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
                 <div className="relative z-10 flex items-center gap-4">
                   <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-white">
@@ -165,8 +173,8 @@ export default function AboutPage() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>

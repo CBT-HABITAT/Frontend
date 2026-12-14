@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 
 export const metadata: Metadata = {
@@ -79,8 +80,8 @@ export default function LegalPage() {
       <section className="py-16 sm:py-20 lg:py-24">
         <Container>
           <div className="mx-auto max-w-3xl space-y-10">
-            {sections.map((section) => (
-              <div key={section.title}>
+            {sections.map((section, index) => (
+              <Reveal key={section.title} delay={(index % 3) * 70}>
                 <h2 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                   {section.title}
                 </h2>
@@ -94,14 +95,16 @@ export default function LegalPage() {
                     </p>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             ))}
 
-            <p className="rounded-2xl border border-ink/10 bg-white p-5 text-xs leading-relaxed text-ink/50">
-              Vérifiez que les informations relatives à l&apos;éditeur et aux
-              hébergeurs correspondent aux contrats et à la configuration
-              effective du site avant sa mise en ligne.
-            </p>
+            <Reveal>
+              <p className="rounded-2xl border border-ink/10 bg-white p-5 text-xs leading-relaxed text-ink/50">
+                Vérifiez que les informations relatives à l&apos;éditeur et aux
+                hébergeurs correspondent aux contrats et à la configuration
+                effective du site avant sa mise en ligne.
+              </p>
+            </Reveal>
           </div>
         </Container>
       </section>

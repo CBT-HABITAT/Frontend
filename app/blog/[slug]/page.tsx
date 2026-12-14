@@ -156,7 +156,7 @@ export default async function BlogPostPage({
                 </div>
               </Reveal>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs text-ink/50">
+              <Reveal className="mt-6 flex flex-wrap items-center gap-2.5 text-xs text-ink/50">
                 <span className="rounded-full bg-ink/5 px-2.5 py-1 font-medium text-ink/70">
                   {post.category}
                 </span>
@@ -166,11 +166,17 @@ export default async function BlogPostPage({
                 </span>
                 <span className="size-1 rounded-full bg-ink/25" />
                 <span>{post.readingTime} de lecture</span>
+              </Reveal>
+
+              <div className="mt-8 space-y-5">
+                {post.blocks.map((block, index) => (
+                  <Reveal key={index} delay={(index % 4) * 60}>
+                    {renderBlock(block, index)}
+                  </Reveal>
+                ))}
               </div>
 
-              <div className="mt-8 space-y-5">{post.blocks.map(renderBlock)}</div>
-
-              <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+              <Reveal className="mt-10 flex flex-col gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex size-11 items-center justify-center rounded-full bg-ink font-display text-sm font-semibold text-white">
                     {post.author.charAt(0)}
@@ -186,11 +192,11 @@ export default async function BlogPostPage({
                   Demander un conseil
                   <Icon name="arrowRight" className="size-4" />
                 </ButtonLink>
-              </div>
+              </Reveal>
             </article>
 
             <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-              <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white">
+              <Reveal className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
                 <div className="relative z-10">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
@@ -214,9 +220,9 @@ export default async function BlogPostPage({
                     {siteConfig.phone}
                   </a>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="rounded-3xl border border-ink/10 bg-white p-6">
+              <Reveal className="rounded-3xl border border-ink/10 bg-white p-6">
                 <p className="font-display text-base font-semibold text-ink">
                   À lire aussi
                 </p>
@@ -248,7 +254,7 @@ export default async function BlogPostPage({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             </aside>
           </div>
         </Container>

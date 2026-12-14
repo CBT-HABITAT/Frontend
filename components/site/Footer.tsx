@@ -4,6 +4,7 @@ import { services } from "@/lib/services";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
 
@@ -15,7 +16,7 @@ const companyLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden bg-ink text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
       <div
         className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand/15 blur-3xl"
@@ -24,7 +25,7 @@ export function Footer() {
 
       <Container className="relative pt-16 pb-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.8fr_0.7fr_1.05fr]">
-          <div>
+          <Reveal>
             <div className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-lg shadow-black/20">
               <Logo />
             </div>
@@ -40,9 +41,9 @@ export function Footer() {
               Artisans certifiés RGE
             </div>
             <SocialLinks className="mt-5" />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={80}>
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
               Nos services
             </h3>
@@ -58,9 +59,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={160}>
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
               Entreprise
             </h3>
@@ -76,9 +77,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={240}>
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
               Contact
             </h3>
@@ -124,7 +125,7 @@ export function Footer() {
               Demander un devis
               <Icon name="arrowRight" className="size-4" />
             </ButtonLink>
-          </div>
+          </Reveal>
         </div>
 
         {/*
@@ -138,7 +139,7 @@ export function Footer() {
         </div>
         */}
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2026 {siteConfig.name}. Tous droits réservés.
           </p>
@@ -157,7 +158,7 @@ export function Footer() {
               <Icon name="arrowUpRight" className="size-3.5" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </footer>
   );

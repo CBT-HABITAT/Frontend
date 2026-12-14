@@ -1,6 +1,7 @@
 import type { FaqItem } from "@/lib/services";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Props = {
@@ -30,19 +31,21 @@ export function FaqSection({
           />
 
           <div className="divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-white px-6 shadow-sm">
-            {items.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                  {item.question}
-                  <Icon
-                    name="chevronDown"
-                    className="size-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180"
-                  />
-                </summary>
-                <p className="mt-3 pr-8 text-sm leading-relaxed text-ink/65">
-                  {item.answer}
-                </p>
-              </details>
+            {items.map((item, index) => (
+              <Reveal key={item.question} delay={(index % 3) * 70}>
+                <details className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    <Icon
+                      name="chevronDown"
+                      className="size-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180"
+                    />
+                  </summary>
+                  <p className="mt-3 pr-8 text-sm leading-relaxed text-ink/65">
+                    {item.answer}
+                  </p>
+                </details>
+              </Reveal>
             ))}
           </div>
         </div>
