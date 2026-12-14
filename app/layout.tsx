@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { FloatingCallButton } from "@/components/site/FloatingCallButton";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -145,6 +146,7 @@ export default function RootLayout({
         <Header />
         <main id="contenu">{children}</main>
         <Footer />
+        <FloatingCallButton />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
