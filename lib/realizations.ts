@@ -1,6 +1,14 @@
-export type RealizationPhoto = {
+export type RealizationGalleryPhoto = {
   src: string;
   alt: string;
+  category?: "entretien" | "toiture";
+  aspect?: "portrait" | "square";
+  title?: string;
+  description?: string;
+  details?: string;
+};
+
+export type RealizationPhoto = RealizationGalleryPhoto & {
   title: string;
   description: string;
   details: string;
@@ -89,3 +97,78 @@ export const realizationPhotos: RealizationPhoto[] = [
       "La perspective permet d'apprécier l'étendue de la couverture et son intégration à l'habitat environnant.",
   },
 ];
+
+const realizationImageFiles = [
+  "client-toiture-04.webp",
+  "client-toiture-02.webp",
+  "client-toiture-01.webp",
+  "client-toiture-03.webp",
+  "toiture-09.webp",
+  "toiture-12.webp",
+  "toiture-13.webp",
+  "toiture-19.webp",
+  "toiture-22.webp",
+  "client-entretien-01.webp",
+  "client-entretien-02.webp",
+  "client-toiture-05.webp",
+  "entretien-01.webp",
+  "entretien-02.webp",
+  "entretien-03.webp",
+  "entretien-04.webp",
+  "entretien-05.webp",
+  "toiture-01.webp",
+  "toiture-02.webp",
+  "toiture-03.webp",
+  "toiture-04.webp",
+  "toiture-05.webp",
+  "toiture-06.webp",
+  "toiture-07.webp",
+  "toiture-08.webp",
+  "toiture-10.webp",
+  "toiture-11.webp",
+  "toiture-14.webp",
+  "toiture-15.webp",
+  "toiture-16.webp",
+  "toiture-17.webp",
+  "toiture-18.webp",
+  "toiture-20.webp",
+  "toiture-21.webp",
+];
+
+const realizationCategoryLabels: Record<string, string> = {
+  entretien: "Entretien de toiture",
+  toiture: "Travaux de toiture",
+};
+
+const portraitRealizationFiles = new Set([
+  "client-entretien-01.webp",
+  "client-entretien-02.webp",
+  "client-toiture-02.webp",
+  "client-toiture-03.webp",
+  "client-toiture-05.webp",
+]);
+
+const knownPhotoAlts = new Map(
+  realizationPhotos.map((photo) => [photo.src, photo.alt]),
+);
+
+export const realizationGalleryPhotos: RealizationGalleryPhoto[] =
+  realizationImageFiles.map((filename) => {
+    const src = `/images/realisations/${filename}`;
+    const match = filename.match(/^(?:client-)?([a-z]+)-(\d+)\.webp$/);
+    const category = match?.[1] ?? "toiture";
+    const photoNumber = match?.[2] ?? "";
+
+    return {
+      src,
+      category: filename.includes("entretien-") ? "entretien" : "toiture",
+      alt:
+        knownPhotoAlts.get(src) ??
+        `${realizationCategoryLabels[category]}, photo ${photoNumber}`,
+      aspect: portraitRealizationFiles.has(filename)
+        ? "portrait"
+        : filename === "client-toiture-01.webp"
+          ? "square"
+          : undefined,
+    };
+  });

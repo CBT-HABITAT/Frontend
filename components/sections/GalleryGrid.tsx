@@ -5,15 +5,25 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
-import { realizationPhotos } from "@/lib/realizations";
+import {
+  realizationPhotos,
+  type RealizationGalleryPhoto,
+} from "@/lib/realizations";
 
 const navButtonClass =
   "absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-ink/60 text-white/85 backdrop-blur transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:size-12";
 
-export function GalleryGrid() {
+export function GalleryGrid({
+  photos = realizationPhotos,
+  showCaptions = true,
+}: {
+  photos?: RealizationGalleryPhoto[];
+  showCaptions?: boolean;
+} = {}) {
   const [openPhotoIndex, setOpenPhotoIndex] = useState<number | null>(null);
   const [detailPhotoIndex, setDetailPhotoIndex] = useState<number | null>(null);
   const isOpen = openPhotoIndex !== null;
+  const photoCount = photos.length;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -27,14 +37,14 @@ export function GalleryGrid() {
     setOpenPhotoIndex((current) =>
       current === null
         ? null
-        : (current - 1 + realizationPhotos.length) % realizationPhotos.length,
+        : (current - 1 + photoCount) % photoCount,
     );
-  }, []);
+  }, [photoCount]);
   const showNext = useCallback(() => {
     setOpenPhotoIndex((current) =>
-      current === null ? null : (current + 1) % realizationPhotos.length,
+      current === null ? null : (current + 1) % photoCount,
     );
-  }, []);
+  }, [photoCount]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -133,26 +143,59 @@ export function GalleryGrid() {
   }, [detailPhotoIndex, closeDetails]);
 
   const activePhoto =
-    openPhotoIndex === null ? null : realizationPhotos[openPhotoIndex];
+    openPhotoIndex === null ? null : photos[openPhotoIndex];
   const activePhotoNumber = (openPhotoIndex ?? 0) + 1;
   const detailPhoto =
-    detailPhotoIndex === null ? null : realizationPhotos[detailPhotoIndex];
+    detailPhotoIndex === null ? null : photos[detailPhotoIndex];
 
   return (
     <>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {realizationPhotos.map((photo, index) => (
-          <Reveal key={photo.src} delay={(index % 3) * 60}>
-            <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div
+        className={cn(
+          "mt-12",
+          showCaptions
+            ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            : "columns-2 gap-3 md:columns-3",
+        )}
+      >
+        {photos.map((photo, index) => (
+          <Reveal
+            key={photo.src}
+            delay={(index % 3) * 60}
+            className={
+              showCaptions ? undefined : "mb-3 inline-block w-full break-inside-avoid"
+            }
+          >
+            <article
+              className={cn(
+                "group overflow-hidden",
+                showCaptions
+                  ? "rounded-3xl border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  : "rounded-xl",
+              )}
+            >
               <button
                 type="button"
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget;
                   setOpenPhotoIndex(index);
                 }}
-                aria-label={`Agrandir : ${photo.title}`}
+                aria-label={
+                  showCaptions && photo.title
+                    ? `Agrandir : ${photo.title}`
+                    : `Agrandir la photo ${index + 1}`
+                }
                 aria-haspopup="dialog"
-                className="relative block aspect-[4/3] w-full overflow-hidden bg-ink/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+                className={cn(
+                  "relative block w-full overflow-hidden bg-ink/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+                  photo.aspect === "portrait"
+                    ? "aspect-[3/4]"
+                    : photo.aspect === "square"
+                      ? "aspect-square"
+                      : showCaptions
+                        ? "aspect-[4/3]"
+                        : "aspect-[3/2]",
+                )}
               >
                 <Image
                   src={photo.src}
@@ -162,45 +205,53 @@ export function GalleryGrid() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-white backdrop-blur">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                {showCaptions ? (
+                  <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-white backdrop-blur">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                ) : null}
                 <span className="absolute bottom-4 right-4 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <Icon name="arrowUpRight" className="size-4" />
                 </span>
               </button>
-              <span className="block p-5">
-                <span className="block font-display text-lg font-semibold text-ink">
-                  {photo.title}
-                </span>
-                <span className="mt-1.5 block min-h-10 text-sm leading-relaxed text-ink/60">
-                  {photo.description}
-                </span>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      detailTriggerRef.current = event.currentTarget;
-                      setDetailPhotoIndex(index);
-                    }}
-                    aria-label={`Voir les détails de ${photo.title}`}
-                    aria-haspopup="dialog"
-                    className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                  >
-                    Voir le détail
-                  <Icon
-                    name="arrowRight"
-                    className="size-4 transition-transform group-hover:translate-x-1"
-                  />
-                  </button>
-                </span>
-              </span>
+              {showCaptions && photo.title && photo.description ? (
+                <div className="block p-5">
+                  <span className="block font-display text-lg font-semibold text-ink">
+                    {photo.title}
+                  </span>
+                  <span className="mt-1.5 block min-h-10 text-sm leading-relaxed text-ink/60">
+                    {photo.description}
+                  </span>
+                  {photo.details ? (
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          detailTriggerRef.current = event.currentTarget;
+                          setDetailPhotoIndex(index);
+                        }}
+                        aria-label={`Voir les détails de ${photo.title}`}
+                        aria-haspopup="dialog"
+                        className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                      >
+                        Voir le détail
+                        <Icon
+                          name="arrowRight"
+                          className="size-4 transition-transform group-hover:translate-x-1"
+                        />
+                      </button>
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
             </article>
           </Reveal>
         ))}
       </div>
 
-      {detailPhoto ? (
+      {detailPhoto?.title &&
+      detailPhoto.description &&
+      detailPhoto.details ? (
         <div
           ref={detailDialogRef}
           role="dialog"
@@ -272,9 +323,7 @@ export function GalleryGrid() {
           >
             <div className="text-xs font-medium uppercase tracking-[0.2em] text-white/60">
               <p>Nos réalisations</p>
-              <span aria-live="polite">
-                Photo {activePhotoNumber} sur {realizationPhotos.length}
-              </span>
+              <span aria-live="polite">Photo {activePhotoNumber} sur {photoCount}</span>
             </div>
             <button
               ref={closeButtonRef}
@@ -318,14 +367,16 @@ export function GalleryGrid() {
                   className="object-contain drop-shadow-2xl"
                 />
               </div>
-              <figcaption className="mt-4 max-w-2xl px-2 text-center">
-                <span className="block font-display text-lg font-semibold text-white">
-                  {activePhoto.title}
-                </span>
-                <span className="mt-1 block text-sm text-white/65">
-                  {activePhoto.description}
-                </span>
-              </figcaption>
+              {showCaptions && activePhoto.title && activePhoto.description ? (
+                <figcaption className="mt-4 max-w-2xl px-2 text-center">
+                  <span className="block font-display text-lg font-semibold text-white">
+                    {activePhoto.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-white/65">
+                    {activePhoto.description}
+                  </span>
+                </figcaption>
+              ) : null}
             </figure>
 
             <button

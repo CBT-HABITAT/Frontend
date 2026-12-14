@@ -3,11 +3,19 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryGrid } from "./GalleryGrid";
+import { realizationGalleryPhotos } from "@/lib/realizations";
 
 export function GallerySection({ serviceSlug }: { serviceSlug?: string } = {}) {
   const quoteHref = serviceSlug
     ? `/?${new URLSearchParams({ service: serviceSlug })}#devis`
     : "/#devis";
+  const serviceCategory =
+    serviceSlug === "nettoyage-toiture" ? "entretien" : "toiture";
+  const galleryPhotos = serviceSlug
+    ? realizationGalleryPhotos.filter(
+        (photo) => photo.category === serviceCategory,
+      )
+    : realizationGalleryPhotos;
 
   return (
     <section id="realisations" className="bg-white py-20 sm:py-24 lg:py-28">
@@ -29,7 +37,10 @@ export function GallerySection({ serviceSlug }: { serviceSlug?: string } = {}) {
           </ButtonLink>
         </div>
 
-        <GalleryGrid />
+        <GalleryGrid
+          photos={galleryPhotos}
+          showCaptions={false}
+        />
       </Container>
     </section>
   );

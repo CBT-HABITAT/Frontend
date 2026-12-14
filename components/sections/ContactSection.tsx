@@ -39,9 +39,11 @@ const guarantees = [
 export function ContactSection({
   serviceSlug,
   showSupplementarySections = true,
+  showFaqSection = true,
 }: {
   serviceSlug?: string;
   showSupplementarySections?: boolean;
+  showFaqSection?: boolean;
 } = {}) {
   return (
     <>
@@ -159,11 +161,13 @@ export function ContactSection({
       {showSupplementarySections ? (
         <>
           <ZonesSection className="pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-16" />
-          <FaqSection
-            items={contactFaq}
-            title="Avant de nous contacter"
-            description="Quelques réponses utiles pour préparer votre demande et gagner du temps."
-          />
+          {showFaqSection ? (
+            <FaqSection
+              items={contactFaq}
+              title="Avant de nous contacter"
+              description="Quelques réponses utiles pour préparer votre demande et gagner du temps."
+            />
+          ) : null}
         </>
       ) : null}
     </>

@@ -29,7 +29,7 @@ export default function HomePage() {
         title="Demandez votre devis gratuit"
         description="Expliquez-nous votre problème en quelques mots. Nous vous rappelons rapidement pour fixer un rendez-vous."
       />
-      <ContactSection />
+      <ContactSection showFaqSection={false} />
     </>
   );
 }
