@@ -51,7 +51,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/renovation-toiture-couverture",
-        destination: "/?service=couverture#devis",
+        destination: "/services/couverture",
+        permanent: true,
+      },
+      {
+        source: "/services/renovation-toiture",
+        destination: "/services/couverture",
         permanent: true,
       },
       {

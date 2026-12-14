@@ -4,7 +4,11 @@ import { Icon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryGrid } from "./GalleryGrid";
 
-export function GallerySection() {
+export function GallerySection({ serviceSlug }: { serviceSlug?: string } = {}) {
+  const quoteHref = serviceSlug
+    ? `/?${new URLSearchParams({ service: serviceSlug })}#devis`
+    : "/#devis";
+
   return (
     <section id="realisations" className="bg-white py-20 sm:py-24 lg:py-28">
       <Container>
@@ -15,7 +19,7 @@ export function GallerySection() {
             description="Découvrez nos travaux de couverture : préparation du support, pose des tuiles, reprise des faîtages et finitions."
           />
           <ButtonLink
-            href="/#devis"
+            href={quoteHref}
             variant="outline"
             size="md"
             className="shrink-0"

@@ -1,24 +1,60 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/lib/site";
 
-export function Hero() {
+type HeroProps = {
+  id?: string | null;
+  image?: { src: string; alt: string };
+  imagePositionClass?: string;
+  badgeLabels?: string[];
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  description?: ReactNode;
+  quoteHref?: string;
+  quoteLabel?: string;
+};
+
+const defaultBadgeLabels = [
+  "Fuite de toit",
+  "Intervention rapide",
+  "Garantie sur chaque chantier",
+];
+
+export function Hero({
+  id = "accueil",
+  image = {
+    src: "/images/banniere-accueil.jpg",
+    alt: "Couvreur en intervention sur une toiture pour CBT Habitat",
+  },
+  imagePositionClass = "object-[62%_center]",
+  badgeLabels = defaultBadgeLabels,
+  title = (
+    <>
+      Couvreur à <span className="text-brand">Balma et Toulouse</span>
+    </>
+  ),
+  subtitle = "Couverture, charpente et urgence fuite de toiture",
+  description = "Couverture, charpente, rénovation, nettoyage de toiture et zinguerie. Devis gratuit et intervention rapide en cas de fuite à Balma, Toulouse et alentours.",
+  quoteHref = "/#devis",
+  quoteLabel = "Demander un devis gratuit",
+}: HeroProps) {
   return (
     <section
-      id="accueil"
+      id={id ?? undefined}
       className="relative isolate overflow-hidden bg-ink text-white"
     >
       <Image
-        src="/images/banniere-accueil.jpg"
-        alt="Couvreur en intervention sur une toiture pour CBT Habitat"
+        src={image.src}
+        alt={image.alt}
         fill
         preload
         fetchPriority="high"
         sizes="100vw"
-        className="object-cover object-[62%_center] opacity-75"
+        className={`object-cover ${imagePositionClass} opacity-75`}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/65 to-ink/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/25" />
@@ -31,11 +67,12 @@ export function Hero() {
         <div className="max-w-4xl">
           <Reveal>
             <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-white/20 bg-ink/40 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur sm:text-xs">
-              <span>Fuite de toit</span>
-              <span aria-hidden>·</span>
-              <span>Intervention rapide</span>
-              <span aria-hidden>·</span>
-              <span>Garantie sur chaque chantier</span>
+              {badgeLabels.map((label, index) => (
+                <span key={label} className="contents">
+                  {index > 0 ? <span aria-hidden>·</span> : null}
+                  <span>{label}</span>
+                </span>
+              ))}
               <span aria-hidden>·</span>
               <a
                 href={siteConfig.phoneHref}
@@ -48,21 +85,19 @@ export function Hero() {
 
           <Reveal delay={90}>
             <h1 className="mt-8 max-w-3xl font-hero text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-              <span className="block">
-                Couvreur à <span className="text-brand">Balma et Toulouse</span>
-              </span>
-              <span className="mt-2 block text-[0.72em] leading-[1.12] tracking-[-0.02em]">
-                Couverture, charpente et urgence fuite de toiture
-              </span>
+              <span className="block">{title}</span>
+              {subtitle ? (
+                <span className="mt-2 block text-[0.72em] leading-[1.12] tracking-[-0.02em]">
+                  {subtitle}
+                </span>
+              ) : null}
             </h1>
           </Reveal>
 
           <Reveal delay={180}>
-            <p className="mt-7 max-w-2xl text-base leading-[1.75] text-white/80 sm:text-lg">
-              Couverture, charpente, rénovation, nettoyage de toiture et
-              zinguerie. Devis gratuit et intervention rapide en cas de fuite à
-              Balma, Toulouse et alentours.
-            </p>
+            <div className="mt-7 max-w-2xl text-base leading-[1.75] text-white/80 sm:text-lg">
+              {description}
+            </div>
           </Reveal>
 
           <Reveal delay={260}>
@@ -77,11 +112,11 @@ export function Hero() {
                 Appeler le {siteConfig.phone}
               </ButtonLink>
               <ButtonLink
-                href="/#devis"
+                href={quoteHref}
                 size="lg"
                 className="w-full sm:w-auto"
               >
-                Demander un devis gratuit
+                {quoteLabel}
                 <Icon
                   name="arrowRight"
                   className="size-4 transition-transform group-hover/btn:translate-x-0.5"

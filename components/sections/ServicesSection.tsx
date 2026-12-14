@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ServiceImageCard } from "@/components/sections/ServiceImageCard";
 import { services } from "@/lib/services";
 
 export function ServicesSection() {
@@ -26,39 +26,18 @@ export function ServicesSection() {
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((service, index) => (
             <Reveal
               key={service.slug}
               delay={(index % 3) * 80}
-              className="h-full"
+              className={
+                index >= services.length - 2
+                  ? "h-full lg:col-span-3"
+                  : "h-full lg:col-span-2"
+              }
             >
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_8px_24px_-18px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.35)] sm:p-7">
-                <div
-                  className="pointer-events-none absolute inset-x-7 top-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100"
-                  aria-hidden
-                />
-                <div className="relative flex items-center">
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-all duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-white">
-                    <Icon name={service.icon} className="size-5" />
-                  </span>
-                </div>
-                <h3 className="relative mt-6 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-xl">
-                  {service.title}
-                </h3>
-                <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-ink/70">
-                  {service.short}
-                </p>
-                <Link
-                  href={`/?${new URLSearchParams({ service: service.slug })}#devis`}
-                  className="relative mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4 text-sm font-semibold text-ink/70 transition-colors group-hover:text-brand"
-                >
-                  <span>Demander un devis</span>
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                    <Icon name="arrowRight" className="size-4" />
-                  </span>
-                </Link>
-              </article>
+              <ServiceImageCard service={service} />
             </Reveal>
           ))}
         </div>
