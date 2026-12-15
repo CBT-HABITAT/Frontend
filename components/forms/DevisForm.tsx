@@ -231,7 +231,10 @@ export function DevisForm({
     return (
       <>
         {urlSync}
-        <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10">
+        <div
+          data-hide-floating-call-when-visible
+          className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10"
+        >
           <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
             <Icon name="checkCircle" className="size-7" />
           </span>
