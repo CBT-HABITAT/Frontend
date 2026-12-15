@@ -84,27 +84,24 @@ export default function PrivacyPolicyPage() {
                 Envoi et destinataires
               </h2>
               <p className="mt-3">
-                Dans la version actuelle, le formulaire prépare un courriel
-                prérempli dans l&apos;application de messagerie de votre appareil.
-                Le site ne transmet pas lui-même le formulaire : vous pouvez
-                vérifier le message puis choisir de l&apos;envoyer à{" "}
+                Lorsque la configuration d&apos;envoi est active, le formulaire
+                transmet votre demande à{" "}
                 <a
                   className="font-medium text-brand underline underline-offset-2"
                   href={siteConfig.emailHref}
                 >
                   {siteConfig.email}
                 </a>
-                .
+                , depuis l&apos;adresse d&apos;envoi du site.
               </p>
               <p className="mt-3">
-                L&apos;envoi direct depuis le site via le serveur SMTP d&apos;OVH est
-                prévu, mais n&apos;est pas encore activé. Lorsqu&apos;il le sera, les
-                informations seront accessibles à CBT Habitat et à OVH SAS, en
-                tant que prestataire technique pour l&apos;hébergement et
-                l&apos;acheminement des courriels. Elles ne seront ni vendues ni
-                utilisées à des fins de prospection commerciale. Cette notice
-                devra être vérifiée si le fonctionnement ou les prestataires
-                changent.
+                Le courriel est envoyé depuis l&apos;adresse Gmail de CBT Habitat
+                via le service SMTP de Google. Si vous indiquez une adresse
+                e-mail dans le formulaire, elle sera utilisée uniquement pour
+                vous répondre. Google assure l&apos;acheminement des courriels ;
+                OVH SAS, qui héberge le site de production, assure
+                l&apos;hébergement. Les informations ne sont ni vendues ni
+                utilisées à des fins de prospection commerciale.
               </p>
               <p className="mt-3">
                 Le site de production est hébergé par OVH SAS, 2 rue

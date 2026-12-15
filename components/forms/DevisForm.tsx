@@ -140,6 +140,10 @@ const fieldClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-ink";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 type DevisFormProps = {
   variant?: "standard" | "compact";
   title?: string;
@@ -158,7 +162,9 @@ export function DevisForm({
     getInitialState(serviceSlug),
   );
   const [errors, setErrors] = useState<FormErrors>({});
-  const [prepared, setPrepared] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -169,10 +175,10 @@ export function DevisForm({
   const validate = () => {
     const next: FormErrors = {};
 
-    if (!state.name.trim()) next.name = "Indiquez votre nom.";
+    if (state.name.trim().length < 2) next.name = "Indiquez votre nom.";
     if (!state.phone.trim()) {
       next.phone = "Indiquez un numéro de téléphone.";
-    } else if (!/^[+0-9\s().-]{8,}$/.test(state.phone)) {
+    } else if (!/^[+0-9\s().-]{8,24}$/.test(state.phone)) {
       next.phone = "Le numéro semble incomplet.";
     }
     if (!compact && !state.email.trim()) {
@@ -198,29 +204,52 @@ export function DevisForm({
     return Object.keys(next).length === 0;
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validate()) return;
-    setPrepared(true);
+    if (submitting || !validate()) return;
+
+    setSubmitting(true);
+    setSubmissionError(null);
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const response = await fetch("/api/devis", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...state,
+          variant: compact ? "compact" : "standard",
+          website: formData.get("website"),
+        }),
+      });
+      const result: unknown = await response.json();
+
+      if (!isRecord(result)) {
+        setSubmissionError(
+          "Impossible de confirmer l'envoi. Réessayez ou contactez-nous par téléphone.",
+        );
+        return;
+      }
+
+      if (!response.ok || result.ok !== true) {
+        setSubmissionError(
+          typeof result.message === "string"
+            ? result.message
+            : "Votre demande n'a pas pu être envoyée. Réessayez plus tard.",
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmissionError(
+        "Impossible de confirmer l'envoi. Réessayez ou contactez-nous par téléphone.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const emailLines = [
-    `Nom : ${state.name}`,
-    `Téléphone : ${state.phone}`,
-    ...(state.email.trim() ? [`E-mail : ${state.email}`] : []),
-    ...(!compact
-      ? [
-          `Ville : ${state.city}`,
-          `Type de projet : ${state.project}`,
-          `Créneau d'appel : ${state.callTime}`,
-        ]
-      : []),
-    ...(state.message.trim() ? [`Message :\n${state.message}`] : []),
-  ];
-  const mailtoHref = `mailto:${siteConfig.email}?${new URLSearchParams({
-    subject: `Demande de devis CBT Habitat - ${state.name}`,
-    body: emailLines.join("\n"),
-  })}`;
   const urlSync = (
     <Suspense fallback={null}>
       <DevisUrlSync
@@ -231,33 +260,27 @@ export function DevisForm({
     </Suspense>
   );
 
-  if (prepared) {
+  if (submitted) {
     return (
       <>
         {urlSync}
         <div
           data-hide-floating-call-when-visible
+          role="status"
           className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10"
         >
           <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
             <Icon name="checkCircle" className="size-7" />
           </span>
           <h2 className="mt-6 font-display text-2xl font-semibold text-ink">
-            Votre demande est prête
+            Votre demande a bien été transmise
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Aucun message n&apos;a encore été envoyé. Ouvrez votre messagerie,
-            relisez les informations, puis validez l&apos;envoi pour nous contacter.
+            CBT Habitat va recevoir votre demande et vous recontactera dans les
+            meilleurs délais.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={mailtoHref}
-              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold tracking-tight text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              Ouvrir ma messagerie
-              <Icon name="mail" className="size-4" />
-            </a>
             <ButtonLink href={siteConfig.phoneHref} size="lg">
               <Icon name="phone" className="size-4" />
               {siteConfig.phone}
@@ -269,10 +292,11 @@ export function DevisForm({
               onClick={() => {
                 setState(getInitialState(serviceSlug));
                 setErrors({});
-                setPrepared(false);
+                setSubmissionError(null);
+                setSubmitted(false);
               }}
             >
-              Modifier ma demande
+              Envoyer une autre demande
             </Button>
           </div>
         </div>
@@ -289,6 +313,16 @@ export function DevisForm({
         data-hide-floating-call-when-visible
         className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
       >
+        <div aria-hidden="true" className="sr-only">
+          <label htmlFor="website">Ne pas remplir ce champ</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
         <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink">
@@ -314,6 +348,7 @@ export function DevisForm({
             name="name"
             type="text"
             autoComplete="name"
+            maxLength={100}
             value={state.name}
             onChange={(event) => update("name", event.target.value)}
             placeholder="Prénom et nom"
@@ -337,6 +372,7 @@ export function DevisForm({
             name="phone"
             type="tel"
             autoComplete="tel"
+            maxLength={24}
             value={state.phone}
             onChange={(event) => update("phone", event.target.value)}
             placeholder="06 00 00 00 00"
@@ -360,6 +396,7 @@ export function DevisForm({
             name="email"
             type="email"
             autoComplete="email"
+            maxLength={254}
             value={state.email}
             onChange={(event) => update("email", event.target.value)}
             placeholder="vous@exemple.fr"
@@ -384,6 +421,7 @@ export function DevisForm({
               name="city"
               type="text"
               autoComplete="address-level2"
+              maxLength={120}
               value={state.city}
               onChange={(event) => update("city", event.target.value)}
               placeholder="Toulouse 31000"
@@ -544,13 +582,25 @@ export function DevisForm({
         </div>
 
         <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" className="w-full sm:w-auto">
-          Préparer mon e-mail
-          <Icon name="send" className="size-4" />
-        </Button>
+        <div className="w-full sm:w-auto">
+          {submissionError ? (
+            <p className="mb-3 text-sm text-red-600" role="alert">
+              {submissionError}
+            </p>
+          ) : null}
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full sm:w-auto"
+            disabled={submitting}
+          >
+            {submitting ? "Envoi en cours…" : "Envoyer ma demande"}
+            <Icon name="send" className="size-4" />
+          </Button>
+        </div>
         <p className="flex items-center gap-2 text-xs text-ink/50">
           <Icon name="shield" className="size-4 text-brand" />
-          Vous validerez l&apos;envoi depuis votre messagerie.
+          Votre demande sera transmise directement à CBT Habitat.
         </p>
         </div>
       </form>
