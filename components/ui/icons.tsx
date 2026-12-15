@@ -281,11 +281,11 @@ export function Search(props: IconProps) {
 
 export function Facebook(props: IconProps) {
   return (
-    <svg {...base} {...props}>
+    <svg {...base} viewBox="0 0 320 512" {...props}>
       <path
         fill="currentColor"
         stroke="none"
-        d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"
+        d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06H297V6.26S260.43 0 225.36 0C152.77 0 105.09 44.38 105.09 124.72v70.62H24.72V288h80.37v224h99.2V288z"
       />
     </svg>
   );

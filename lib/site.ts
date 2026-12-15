@@ -39,18 +39,8 @@ export const siteConfig = {
   socials: [
     {
       label: "Facebook",
-      href: "https://web.facebook.com/NormesRenovation",
+      href: "https://www.facebook.com/profile.php?id=61575668140607#",
       icon: "facebook",
-    },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/normesrenovation",
-      icon: "instagram",
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/normes-r%C3%A9novation/",
-      icon: "linkedin",
     },
   ] satisfies Social[],
   nav: [
