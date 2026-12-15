@@ -40,14 +40,19 @@ export function ServiceImageCard({ service }: { service: Service }) {
           <Icon name={service.icon} className="size-5 sm:size-6" />
         </span>
         <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-xl">
-          <Link href={`/services/${service.slug}`}>{service.title}</Link>
+          <Link
+            href={`/services/${service.slug}`}
+            className="inline-flex min-h-11 items-center"
+          >
+            {service.title}
+          </Link>
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-ink/70">
           {service.short}
         </p>
         <Link
           href={`/services/${service.slug}`}
-          className="mt-5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand/10 px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:text-sm"
+          className="mt-5 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand/10 px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:text-sm"
         >
           En savoir plus
           <Icon

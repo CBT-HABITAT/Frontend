@@ -279,6 +279,7 @@ export function DevisForm({
       <form
         onSubmit={onSubmit}
         noValidate
+        data-hide-floating-call-when-visible
         className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
       >
         <div className="flex items-start justify-between gap-4">
@@ -441,7 +442,7 @@ export function DevisForm({
                 <label
                   key={time}
                   className={cn(
-                    "cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                    "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
                     state.callTime === time
                       ? "border-brand bg-brand text-white"
                       : "border-ink/15 bg-white text-ink/70 hover:border-ink/30",
