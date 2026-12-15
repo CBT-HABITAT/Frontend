@@ -19,7 +19,7 @@ export function SocialLinks({
           target={social.href.startsWith("http") ? "_blank" : undefined}
           rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
           className={cn(
-            "inline-flex size-8 items-center justify-center rounded-full border transition-colors",
+            "inline-flex size-11 items-center justify-center rounded-full border transition-colors",
             tone === "dark"
               ? "border-white/15 text-white/70 hover:border-brand hover:text-brand"
               : "border-ink/10 text-ink/60 hover:border-brand hover:text-brand",

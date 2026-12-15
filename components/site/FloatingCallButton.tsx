@@ -14,6 +14,17 @@ function subscribeToScroll(callback: () => void) {
 }
 
 function getScrollSnapshot() {
+  const formIsVisible = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "[data-hide-floating-call-when-visible]",
+    ),
+  ).some((form) => {
+    const rect = form.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+  });
+
+  if (formIsVisible) return false;
+
   const hero = document.querySelector<HTMLElement>("[data-hide-floating-call]");
   if (!hero) return true;
 
