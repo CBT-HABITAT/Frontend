@@ -108,6 +108,7 @@ export default function LegalPage() {
               pour en savoir plus sur les données personnelles.
             </p>
 
+              {/*
             <Reveal>
               <p className="rounded-2xl border border-ink/10 bg-white p-5 text-xs leading-relaxed text-ink/50">
                 Vérifiez que les informations relatives à l&apos;éditeur et aux
@@ -115,6 +116,8 @@ export default function LegalPage() {
                 effective du site avant sa mise en ligne.
               </p>
             </Reveal>
+            */}
+
           </div>
         </Container>
       </section>
