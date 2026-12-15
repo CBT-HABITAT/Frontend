@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -41,18 +42,16 @@ const sections = [
   {
     title: "Données personnelles",
     content: [
-      "Les informations transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande et préparer un éventuel devis. Elles ne sont ni vendues ni cédées à des tiers.",
-      "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour exercer ces droits, contactez-nous à l'adresse : " +
+      "Les données personnelles transmises pour une demande de devis sont traitées selon les modalités décrites dans notre politique de confidentialité.",
+      "Pour exercer vos droits, contactez-nous à l'adresse : " +
         siteConfig.email +
         ".",
-      "Les données sont conservées pendant la durée nécessaire au traitement de votre demande et aux obligations légales applicables.",
     ],
   },
   {
     title: "Cookies",
     content: [
-      "Ce site n'utilise pas de cookies publicitaires. Seuls des cookies techniques nécessaires au bon fonctionnement du site peuvent être utilisés.",
-      "Vous pouvez configurer votre navigateur pour refuser les cookies ; certaines fonctionnalités pourraient alors être limitées.",
+      "La refonte du site n'intègre actuellement aucun outil de mesure d'audience ni cookie publicitaire.",
     ],
   },
   {
@@ -97,6 +96,17 @@ export default function LegalPage() {
                 </div>
               </Reveal>
             ))}
+
+            <p className="text-[15px] leading-relaxed text-ink/70">
+              Consultez notre{" "}
+              <Link
+                href="/confidentialite"
+                className="font-medium text-brand underline underline-offset-2"
+              >
+                politique de confidentialité
+              </Link>{" "}
+              pour en savoir plus sur les données personnelles.
+            </p>
 
             <Reveal>
               <p className="rounded-2xl border border-ink/10 bg-white p-5 text-xs leading-relaxed text-ink/50">

@@ -12,6 +12,7 @@ const companyLinks = [
   { label: "Nos réalisations", href: "/#realisations" },
   { label: "Contact & devis", href: "/#devis" },
   { label: "Mentions légales", href: "/mentions-legales" },
+  { label: "Politique de confidentialité", href: "/confidentialite" },
 ];
 
 export function Footer() {

@@ -7,6 +7,7 @@ import type {
   RefObject,
   SetStateAction,
 } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
@@ -22,7 +23,7 @@ type FormState = {
   project: string;
   callTime: string;
   message: string;
-  consent: boolean;
+  privacyNoticeAcknowledged: boolean;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -117,7 +118,7 @@ const initialState: FormState = {
   project: "",
   callTime: "N'importe quand",
   message: "",
-  consent: false,
+  privacyNoticeAcknowledged: false,
 };
 
 function getInitialState(serviceSlug?: string): FormState {
@@ -188,7 +189,10 @@ export function DevisForm({
     } else if (!state.message.trim()) {
       next.message = "Décrivez brièvement votre problème.";
     }
-    if (!state.consent) next.consent = "Merci d'accepter le traitement de vos données.";
+    if (!state.privacyNoticeAcknowledged) {
+      next.privacyNoticeAcknowledged =
+        "Merci de confirmer avoir pris connaissance de la politique de confidentialité.";
+    }
 
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -499,26 +503,44 @@ export function DevisForm({
         </div>
 
         <div className="mt-6">
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-ink/60">
-          <input
-            type="checkbox"
-            checked={state.consent}
-            onChange={(event) => update("consent", event.target.checked)}
-            className="mt-0.5 size-4 shrink-0 rounded border-ink/25 accent-brand"
-            aria-invalid={Boolean(errors.consent)}
-            aria-describedby={errors.consent ? "error-consent" : undefined}
-          />
-          <span>
-            J&apos;accepte que CBT Habitat utilise mes informations pour me
-            recontacter au sujet de ma demande. Aucune donnée n&apos;est cédée
-            à des tiers.
-          </span>
-        </label>
-        {errors.consent ? (
-          <p id="error-consent" className="mt-1.5 text-xs text-red-600">
-            {errors.consent}
-          </p>
-        ) : null}
+          <div className="flex items-start gap-3 text-xs leading-relaxed text-ink/60">
+            <input
+              id="privacy-notice"
+              name="privacyNoticeAcknowledged"
+              type="checkbox"
+              checked={state.privacyNoticeAcknowledged}
+              onChange={(event) =>
+                update("privacyNoticeAcknowledged", event.target.checked)
+              }
+              className="mt-0.5 size-4 shrink-0 rounded border-ink/25 accent-brand"
+              aria-invalid={Boolean(errors.privacyNoticeAcknowledged)}
+              aria-describedby={
+                errors.privacyNoticeAcknowledged
+                  ? "error-privacy-notice"
+                  : undefined
+              }
+            />
+            <div>
+              <label htmlFor="privacy-notice" className="cursor-pointer">
+                Je confirme avoir pris connaissance de la politique de
+                confidentialité. Mes informations seront utilisées pour
+                traiter ma demande.
+              </label>
+              <p className="mt-1">
+                <Link
+                  href="/confidentialite"
+                  className="font-medium text-brand underline underline-offset-2"
+                >
+                  Lire la politique de confidentialité
+                </Link>
+              </p>
+            </div>
+          </div>
+          {errors.privacyNoticeAcknowledged ? (
+            <p id="error-privacy-notice" className="mt-1.5 text-xs text-red-600">
+              {errors.privacyNoticeAcknowledged}
+            </p>
+          ) : null}
         </div>
 
         <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
