@@ -35,13 +35,16 @@ npm run lint     # ESLint
 | Route | Contenu |
 | --- | --- |
 | `/` | Accueil (couverture, réalisations, note Google, méthode, avis, devis) |
+| `/fuite-toiture` | Landing page dédiée aux urgences de fuite |
 | `/services` | Liste des 6 services + FAQ |
 | `/services/[slug]` | Détail d'un service (bénéfices, prestation, FAQ) |
 | `/a-propos` | Présentation, valeurs, zone d'intervention |
 | `/blog` | Liste des articles |
 | `/blog/[slug]` | Article de blog |
 | `/contact` | Formulaire de devis et coordonnées |
+| `/merci` | Confirmation après l'envoi réussi d'une demande |
 | `/mentions-legales` | Mentions légales |
+| `/confidentialite` | Politique de confidentialité |
 
 Les pages dynamiques sont générées statiquement via `generateStaticParams`.
 
@@ -69,15 +72,10 @@ de `lib/` : le contenu est centralisé et typé.
 
 ## Formulaire de devis
 
-Le formulaire (`components/forms/DevisForm.tsx`) valide les champs côté client et
-prépare un e-mail avec les informations saisies :
-
-- l'utilisateur relit le message et valide lui-même son envoi depuis sa
-  messagerie ;
-- aucune donnée n'est envoyée ou stockée par le site.
-
-Pour recevoir les demandes directement depuis le site, il faudra connecter un
-service d'envoi ou un CRM et gérer les retours d'erreur.
+Le formulaire (`components/forms/DevisForm.tsx`) valide les champs côté client,
+puis transmet la demande à `/api/devis`, qui l'envoie par SMTP lorsque la
+configuration est active. Après un envoi confirmé, l'utilisateur arrive sur
+`/merci`.
 
 ## Avis Google
 
@@ -110,3 +108,19 @@ si JavaScript est désactivé.
 Le site se déploie sur n'importe quelle plateforme compatible Next.js
 (Vercel, Node.js auto-hébergé, etc.). Pensez à mettre à jour
 `siteConfig.url` dans `lib/site.ts` avec le domaine définitif.
+
+## Suivi des conversions
+
+Google Ads et Meta Pixel ne sont chargés qu'après acceptation des cookies
+marketing. Les visites consenties sont mesurées et la conversion « Lead » est
+déclenchée une seule fois après l'envoi réussi du formulaire et l'arrivée sur
+`/merci`.
+
+Renseignez ces variables dans l'environnement de production :
+
+- `NEXT_PUBLIC_GOOGLE_ADS_ID` : identifiant Google Ads au format `AW-...`
+- `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` : libellé de conversion d'un lead
+- `NEXT_PUBLIC_META_PIXEL_ID` : identifiant numérique du pixel Meta
+
+Les balises correspondantes restent désactivées tant que leurs identifiants ne
+sont pas configurés. Le modèle de variables se trouve dans `.env.example`.

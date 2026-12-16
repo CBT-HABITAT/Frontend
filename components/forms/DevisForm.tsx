@@ -8,11 +8,11 @@ import type {
   SetStateAction,
 } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { services } from "@/lib/services";
-import { siteConfig } from "@/lib/site";
+import { pendingLeadStorageKey } from "@/lib/marketing";
 import { cn } from "@/lib/utils";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 
 type FormState = {
@@ -154,16 +154,16 @@ type DevisFormProps = {
 export function DevisForm({
   variant = "standard",
   title = "Décrivez-nous votre projet",
-  description = "Réponse sous 24h ouvrées. Devis gratuit et sans engagement.",
+  description = "Nous vous recontactons rapidement. Devis gratuit et sans engagement.",
   serviceSlug,
 }: DevisFormProps) {
   const compact = variant === "compact";
+  const router = useRouter();
   const [state, setState] = useState<FormState>(() =>
     getInitialState(serviceSlug),
   );
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
@@ -240,7 +240,12 @@ export function DevisForm({
         return;
       }
 
-      setSubmitted(true);
+      try {
+        window.sessionStorage.setItem(pendingLeadStorageKey, "true");
+      } catch (error) {
+        console.error("Could not save the lead conversion marker.", error);
+      }
+      router.push("/merci");
     } catch {
       setSubmissionError(
         "Impossible de confirmer l'envoi. Réessayez ou contactez-nous par téléphone.",
@@ -260,55 +265,6 @@ export function DevisForm({
     </Suspense>
   );
 
-  if (submitted) {
-    return (
-      <>
-        {urlSync}
-        <div
-          role="status"
-          className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10"
-        >
-          <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-            <Icon name="checkCircle" className="size-7" />
-          </span>
-          <h2 className="mt-6 font-display text-2xl font-semibold text-ink">
-            Votre demande a bien été transmise
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            CBT Habitat va recevoir votre demande et vous recontactera dans les
-            meilleurs délais.
-          </p>
-
-          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <ButtonLink
-              href={siteConfig.phoneHref}
-              size="lg"
-              className="w-full whitespace-nowrap"
-              data-visible-phone-number
-            >
-              <Icon name="phone" className="size-4" />
-              {siteConfig.phone}
-            </ButtonLink>
-            <Button
-              type="button"
-              variant="outline"
-              size="lg"
-              className="w-full whitespace-nowrap"
-              onClick={() => {
-                setState(getInitialState(serviceSlug));
-                setErrors({});
-                setSubmissionError(null);
-                setSubmitted(false);
-              }}
-            >
-              Nouvelle demande
-            </Button>
-          </div>
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
       {urlSync}
@@ -320,7 +276,7 @@ export function DevisForm({
           compact ? "p-5 sm:p-6" : "p-6 sm:p-8 lg:p-10",
         )}
       >
-        <div aria-hidden="true" className="sr-only">
+        <div aria-hidden="true" className="hidden">
           <label htmlFor="website">Ne pas remplir ce champ</label>
           <input
             id="website"

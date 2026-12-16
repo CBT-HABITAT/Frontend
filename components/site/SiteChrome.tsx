@@ -14,16 +14,18 @@ export function SiteChrome({
   footer: ReactNode;
   floatingCall: ReactNode;
 }) {
-  const isStandaloneLanding = usePathname() === "/fuite-toiture";
+  const pathname = usePathname();
+  const isStandalonePage =
+    pathname === "/fuite-toiture" || pathname === "/merci";
 
   return (
     <>
       <a href="#contenu" className="skip-link">
         Aller au contenu
       </a>
-      {isStandaloneLanding ? null : header}
+      {isStandalonePage ? null : header}
       <main id="contenu">{children}</main>
-      {isStandaloneLanding ? null : footer}
+      {isStandalonePage ? null : footer}
       {floatingCall}
     </>
   );

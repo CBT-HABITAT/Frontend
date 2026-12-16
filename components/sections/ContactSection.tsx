@@ -11,7 +11,7 @@ const contactFaq = [
   {
     question: "Sous quel délai suis-je recontacté ?",
     answer:
-      "Nous nous engageons à vous répondre sous 24h ouvrées. Pour les demandes urgentes (fuite, infiltration), nous vous invitons à nous appeler directement.",
+      "Nous vous recontactons rapidement. Pour les demandes urgentes (fuite, infiltration), appelez-nous directement.",
   },
   {
     question: "Le déplacement est-il payant ?",
