@@ -10,10 +10,10 @@ import { Icon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
-import { services } from "@/lib/services";
+import { getServicePath, services } from "@/lib/services";
 
 const serviceMenuOrder = [
-  "urgence-fuite-toiture",
+  "fuite-toiture",
   "couverture",
   "charpente",
   "nettoyage-toiture",
@@ -234,7 +234,7 @@ export function Header() {
                               }
                             >
                               <Link
-                                href={`/services/${service.slug}`}
+                                href={getServicePath(service.slug)}
                                 onClick={() =>
                                   setDesktopServicesDismissed(true)
                                 }
@@ -348,7 +348,7 @@ export function Header() {
                         {menuServices.map((service) => (
                           <li key={service.slug}>
                             <Link
-                              href={`/services/${service.slug}`}
+                              href={getServicePath(service.slug)}
                               className="block rounded-lg px-3 py-2 transition-colors hover:bg-white"
                             >
                               <span className="block text-sm font-medium text-ink/75">

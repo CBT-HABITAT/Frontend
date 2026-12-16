@@ -22,7 +22,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "urgence-fuite-toiture",
+    slug: "fuite-toiture",
     title: "Urgence fuite de toiture",
     navTitle: "Urgence fuite de toiture",
     short:
@@ -195,4 +195,8 @@ export const services: Service[] = [
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
+}
+
+export function getServicePath(slug: string) {
+  return `/services/${slug}`;
 }

@@ -265,7 +265,6 @@ export function DevisForm({
       <>
         {urlSync}
         <div
-          data-hide-floating-call-when-visible
           role="status"
           className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm sm:p-10"
         >
@@ -280,8 +279,13 @@ export function DevisForm({
             meilleurs délais.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={siteConfig.phoneHref} size="lg">
+          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ButtonLink
+              href={siteConfig.phoneHref}
+              size="lg"
+              className="w-full whitespace-nowrap"
+              data-visible-phone-number
+            >
               <Icon name="phone" className="size-4" />
               {siteConfig.phone}
             </ButtonLink>
@@ -289,6 +293,7 @@ export function DevisForm({
               type="button"
               variant="outline"
               size="lg"
+              className="w-full whitespace-nowrap"
               onClick={() => {
                 setState(getInitialState(serviceSlug));
                 setErrors({});
@@ -296,7 +301,7 @@ export function DevisForm({
                 setSubmitted(false);
               }}
             >
-              Envoyer une autre demande
+              Nouvelle demande
             </Button>
           </div>
         </div>
@@ -310,8 +315,10 @@ export function DevisForm({
       <form
         onSubmit={onSubmit}
         noValidate
-        data-hide-floating-call-when-visible
-        className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
+        className={cn(
+          "rounded-3xl border border-ink/10 bg-white shadow-sm",
+          compact ? "p-5 sm:p-6" : "p-6 sm:p-8 lg:p-10",
+        )}
       >
         <div aria-hidden="true" className="sr-only">
           <label htmlFor="website">Ne pas remplir ce champ</label>
@@ -325,7 +332,12 @@ export function DevisForm({
         </div>
         <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-ink">
+          <h2
+            className={cn(
+              "font-display font-semibold text-ink",
+              compact ? "text-xl" : "text-2xl",
+            )}
+          >
             {title}
           </h2>
           <p className="mt-1.5 text-sm text-ink/55">
@@ -337,7 +349,12 @@ export function DevisForm({
         </span>
         </div>
 
-        <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <div
+          className={cn(
+            "grid sm:grid-cols-2",
+            compact ? "mt-5 gap-4" : "mt-7 gap-5",
+          )}
+        >
         <div>
           <label htmlFor="name" className={labelClass}>
             Nom complet <span className="text-brand">*</span>
@@ -387,29 +404,31 @@ export function DevisForm({
           ) : null}
         </div>
 
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            E-mail {compact ? "(facultatif)" : <span className="text-brand">*</span>}
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            value={state.email}
-            onChange={(event) => update("email", event.target.value)}
-            placeholder="vous@exemple.fr"
-            className={cn(fieldClass, errors.email && "border-red-400")}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "error-email" : undefined}
-          />
-          {errors.email ? (
-            <p id="error-email" className="mt-1.5 text-xs text-red-600">
-              {errors.email}
-            </p>
-          ) : null}
-        </div>
+        {!compact ? (
+          <div>
+            <label htmlFor="email" className={labelClass}>
+              E-mail <span className="text-brand">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              value={state.email}
+              onChange={(event) => update("email", event.target.value)}
+              placeholder="vous@exemple.fr"
+              className={cn(fieldClass, errors.email && "border-red-400")}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "error-email" : undefined}
+            />
+            {errors.email ? (
+              <p id="error-email" className="mt-1.5 text-xs text-red-600">
+                {errors.email}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         {!compact ? (
           <div>
@@ -515,7 +534,7 @@ export function DevisForm({
           <textarea
             id="message"
             name="message"
-            rows={4}
+            rows={compact ? 3 : 4}
             value={state.message}
             onChange={(event) => update("message", event.target.value)}
             placeholder={
@@ -540,7 +559,7 @@ export function DevisForm({
         </div>
         </div>
 
-        <div className="mt-6">
+        <div className={cn(compact ? "mt-4" : "mt-6")}>
           <div className="flex items-start gap-3 text-xs leading-relaxed text-ink/60">
             <input
               id="privacy-notice"
@@ -581,8 +600,15 @@ export function DevisForm({
           ) : null}
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="w-full sm:w-auto">
+        <div
+          className={cn(
+            "flex",
+            compact
+              ? "mt-5 flex-col gap-3"
+              : "mt-7 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
+          )}
+        >
+        <div className={cn("w-full", !compact && "sm:w-auto")}>
           {submissionError ? (
             <p className="mb-3 text-sm text-red-600" role="alert">
               {submissionError}
@@ -591,7 +617,10 @@ export function DevisForm({
           <Button
             type="submit"
             size="lg"
-            className="w-full sm:w-auto"
+            className={cn(
+              "w-full",
+              compact ? "whitespace-nowrap" : "sm:w-auto",
+            )}
             disabled={submitting}
           >
             {submitting ? "Envoi en cours…" : "Envoyer ma demande"}

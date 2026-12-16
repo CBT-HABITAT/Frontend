@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: siteConfig.url, lastModified, changeFrequency: "monthly", priority: 1 },
+    {
+      url: `${siteConfig.url}/fuite-toiture`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     ...serviceRoutes,
   ];
 }

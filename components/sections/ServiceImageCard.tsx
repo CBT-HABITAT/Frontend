@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
-import type { Service } from "@/lib/services";
+import { getServicePath, type Service } from "@/lib/services";
 
 export function ServiceImageCard({ service }: { service: Service }) {
   const curveId = `service-card-curve-${service.slug}`;
+  const serviceHref = getServicePath(service.slug);
 
   return (
     <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-[0_12px_32px_-22px_rgba(15,42,51,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-28px_rgba(15,42,51,0.35)] sm:min-h-64 sm:flex-row">
@@ -41,7 +42,7 @@ export function ServiceImageCard({ service }: { service: Service }) {
         </span>
         <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-brand sm:text-xl">
           <Link
-            href={`/services/${service.slug}`}
+            href={serviceHref}
             className="inline-flex min-h-11 items-center"
           >
             {service.title}
@@ -51,7 +52,7 @@ export function ServiceImageCard({ service }: { service: Service }) {
           {service.short}
         </p>
         <Link
-          href={`/services/${service.slug}`}
+          href={serviceHref}
           className="mt-5 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand/10 px-3 py-2 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:text-sm"
         >
           En savoir plus

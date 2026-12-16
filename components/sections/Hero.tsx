@@ -45,7 +45,6 @@ export function Hero({
   return (
     <section
       id={id ?? undefined}
-      data-hide-floating-call
       className="relative isolate overflow-hidden bg-ink text-white"
     >
       <Image
