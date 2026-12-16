@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingCallButton } from "@/components/site/FloatingCallButton";
+import { SiteChrome } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -140,13 +141,13 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <a href="#contenu" className="skip-link">
-          Aller au contenu
-        </a>
-        <Header />
-        <main id="contenu">{children}</main>
-        <Footer />
-        <FloatingCallButton />
+        <SiteChrome
+          header={<Header />}
+          footer={<Footer />}
+          floatingCall={<FloatingCallButton />}
+        >
+          {children}
+        </SiteChrome>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

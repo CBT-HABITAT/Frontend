@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
-import { services } from "@/lib/services";
+import { getServicePath, services } from "@/lib/services";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
@@ -52,7 +52,7 @@ export function Footer() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={getServicePath(service.slug)}
                     className="text-white/70 transition-colors hover:text-brand"
                   >
                     {service.navTitle}

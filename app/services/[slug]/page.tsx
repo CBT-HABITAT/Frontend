@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Hero } from "@/components/sections/Hero";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { FaqSection } from "@/components/sections/FaqSection";
 import { ServiceDetails, OtherServices } from "@/components/sections/ServiceDetails";
 import { getService, services } from "@/lib/services";
 
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return services.map((service) => ({ slug: service.slug }));
+  return [
+    ...services.map((service) => ({ slug: service.slug })),
+    { slug: "urgence-fuite-toiture" },
+  ];
 }
 
 export async function generateMetadata({
@@ -21,7 +24,9 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = getService(
+    slug === "urgence-fuite-toiture" ? "fuite-toiture" : slug,
+  );
 
   if (!service) notFound();
 
@@ -37,70 +42,38 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServicePage({
+export default function ServicePage({
   params,
 }: {
   params: Promise<Params>;
 }) {
+  return (
+    <Suspense fallback={<ServicePageLoading />}>
+      <ServicePageContent params={params} />
+    </Suspense>
+  );
+}
+
+function ServicePageLoading() {
+  return (
+    <div
+      role="status"
+      className="flex min-h-[50vh] items-center justify-center bg-cream px-5"
+    >
+      <p className="text-sm text-ink/60">Chargement du service…</p>
+    </div>
+  );
+}
+
+async function ServicePageContent({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  if (slug === "urgence-fuite-toiture") {
+    permanentRedirect("/services/fuite-toiture");
+  }
+
   const service = getService(slug);
 
   if (!service) notFound();
-
-  if (service.slug === "urgence-fuite-toiture") {
-    return (
-      <>
-        <Hero
-          image={{ src: service.image, alt: service.imageAlt }}
-          imagePositionClass="object-center"
-          badgeLabels={["Urgence fuite", "Balma & Toulouse", "Devis gratuit"]}
-          title={
-            <>
-              Fuite de toiture à{" "}
-              <span className="text-brand">Balma et Toulouse</span>
-            </>
-          }
-          subtitle="Diagnostic et réparation rapides"
-          description="Une infiltration ? CBT Habitat recherche l'origine de la fuite, protège votre toiture si nécessaire et vous propose une réparation adaptée. Appelez-nous pour nous expliquer la situation."
-          quoteHref="#devis"
-          quoteLabel="Demander un diagnostic gratuit"
-        />
-        <ServiceDetails service={service} />
-        <ProcessSection serviceSlug={service.slug} quoteHref="#devis" />
-        <TestimonialsSection />
-        {/*}
-        <FaqSection
-          eyebrow="Fuite de toiture"
-          title="Les réponses à vos questions"
-          description="Les bons réflexes en cas d'infiltration et le déroulement de notre intervention."
-          items={[
-            {
-              question: "Que faire en attendant l'intervention ?",
-              answer:
-                "Protégez vos meubles et vos équipements, puis placez un récipient sous la fuite si vous pouvez le faire sans risque. Ne montez pas sur le toit : une toiture humide est dangereuse.",
-            },
-            {
-              question: "Comment trouvez-vous l'origine de la fuite ?",
-              answer:
-                "Nous vérifions les tuiles, les raccords, la cheminée, les fenêtres de toit et les sorties de ventilation. L'eau pouvant cheminer sous la couverture, la tache au plafond n'indique pas toujours l'endroit de l'infiltration.",
-            },
-            {
-              question: "Le diagnostic et le devis sont-ils gratuits ?",
-              answer:
-                "Oui, le diagnostic et le devis sont gratuits et sans engagement dans notre zone d'intervention autour de Toulouse.",
-            },
-            {
-              question: "Dans quelles villes intervenez-vous ?",
-              answer:
-                "CBT Habitat intervient à Balma, Toulouse et dans les communes alentour. Appelez-nous pour vérifier la disponibilité dans votre secteur.",
-            },
-          ]}
-        />
-        */}
-        <ContactSection serviceSlug={service.slug} showSupplementarySections={false} />
-      </>
-    );
-  }
 
   return (
     <>
