@@ -173,16 +173,24 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="cookies">
               <h2 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                 Cookies et mesure d&apos;audience
               </h2>
               <p className="mt-3">
-                La refonte du site n&apos;intègre actuellement aucun outil de
-                mesure d&apos;audience ni cookie publicitaire. Les liens vers des
-                services externes, comme Google Maps ou les réseaux sociaux,
-                sont de simples liens : leur consultation relève des règles de
-                confidentialité de ces services.
+                Lorsque les identifiants correspondants sont configurés, les
+                balises Google Ads et Meta servent à mesurer les visites et
+                conversions issues des campagnes publicitaires. Elles ne sont
+                chargées qu&apos;après votre consentement explicite et ne
+                transmettent aucun champ du formulaire. Vous pouvez accepter ou
+                refuser dans la bannière de consentement.
+              </p>
+              <p className="mt-3">
+                Votre choix est mémorisé dans votre navigateur. Vous pouvez le
+                modifier à tout moment avec le bouton « Préférences cookies »
+                affiché en bas de page. Les liens vers Google Maps et les autres
+                services externes sont soumis aux règles de confidentialité de
+                ces services.
               </p>
             </section>
 

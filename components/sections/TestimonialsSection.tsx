@@ -40,7 +40,7 @@ export function TestimonialsSection() {
             Ce que <span className="text-brand">nos clients</span> disent
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink/65 sm:text-lg">
-            Sur votre couvreur à Toulouse et en Occitanie
+            Votre couvreur à Toulouse et alentours
           </p>
         </Reveal>
 

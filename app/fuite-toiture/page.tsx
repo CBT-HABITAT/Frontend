@@ -66,7 +66,7 @@ export default function RoofLeakLandingPage() {
     <>
       <header className="border-b border-ink/10 bg-white">
         <Container className="flex h-[72px] items-center justify-between gap-4">
-          <Logo compact />
+          <Logo compact linkToHome={false} />
           <ButtonLink
             href={siteConfig.phoneHref}
             size="md"
@@ -81,7 +81,7 @@ export default function RoofLeakLandingPage() {
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <Image
           src={service.image}
-          alt=""
+          alt="Couvreur CBT Habitat réparant une fuite de toiture à Toulouse"
           fill
           preload
           fetchPriority="high"
@@ -96,7 +96,7 @@ export default function RoofLeakLandingPage() {
               Fuite de toiture · Balma & Toulouse
             </p>
             <h1 className="mt-6 font-hero text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-              Une fuite de toiture ?
+              Une fuite de toiture ?{" "}
               <span className="mt-2 block text-brand">
                 On vous aide à agir.
               </span>
@@ -155,7 +155,7 @@ export default function RoofLeakLandingPage() {
               variant="compact"
               serviceSlug={service.slug}
               title="Décrivez-nous la fuite"
-              description="Laissez votre numéro : nous vous recontactons sous 24h ouvrées."
+              description="Laissez votre numéro : nous vous rappelons rapidement."
             />
           </div>
         </Container>

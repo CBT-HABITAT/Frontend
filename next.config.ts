@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "cbthabitat.vercel.app" }],
+        destination: "https://cbthabitat.fr/:path*",
+        permanent: true,
+      },
+      {
         source: "/contact",
         destination: "/#devis",
         permanent: true,
