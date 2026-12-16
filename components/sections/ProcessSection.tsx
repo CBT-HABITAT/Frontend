@@ -31,10 +31,18 @@ const steps = [
   },
 ] as const;
 
-export function ProcessSection({ serviceSlug }: { serviceSlug?: string } = {}) {
-  const quoteHref = serviceSlug
-    ? `/?${new URLSearchParams({ service: serviceSlug })}#devis`
-    : "/#devis";
+export function ProcessSection({
+  serviceSlug,
+  quoteHref: quoteHrefOverride,
+}: {
+  serviceSlug?: string;
+  quoteHref?: string;
+} = {}) {
+  const quoteHref =
+    quoteHrefOverride ??
+    (serviceSlug
+      ? `/?${new URLSearchParams({ service: serviceSlug })}#devis`
+      : "/#devis");
 
   return (
     <section
