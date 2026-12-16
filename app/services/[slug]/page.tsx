@@ -68,6 +68,7 @@ export default async function ServicePage({
         <ServiceDetails service={service} />
         <ProcessSection serviceSlug={service.slug} quoteHref="#devis" />
         <TestimonialsSection />
+        {/*}
         <FaqSection
           eyebrow="Fuite de toiture"
           title="Les réponses à vos questions"
@@ -95,6 +96,7 @@ export default async function ServicePage({
             },
           ]}
         />
+        */}
         <ContactSection serviceSlug={service.slug} showSupplementarySections={false} />
       </>
     );
