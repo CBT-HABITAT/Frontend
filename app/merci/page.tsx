@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
+import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
@@ -9,7 +11,27 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ThankYouPage() {
+async function ThankYouReturnButton({
+  searchParams,
+}: {
+  searchParams: Promise<{ source?: string | string[] }>;
+}) {
+  const { source } = await searchParams;
+  const returnHref = source === "fuite-toiture" ? "/fuite-toiture" : "/";
+
+  return (
+    <ButtonLink href={returnHref} className="mt-6">
+      <Icon name="roof" className="size-4" />
+      Retour à l’accueil
+    </ButtonLink>
+  );
+}
+
+export default function ThankYouPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ source?: string | string[] }>;
+}) {
   return (
     <section className="flex min-h-[75vh] items-center bg-cream py-16 sm:py-20">
       <Container>
@@ -27,6 +49,9 @@ export default function ThankYouPage() {
             En cas de fuite urgente, vous pouvez nous appeler avec le bouton
             d&apos;appel affiché en bas de l&apos;écran.
           </p>
+          <Suspense fallback={null}>
+            <ThankYouReturnButton searchParams={searchParams} />
+          </Suspense>
         </div>
       </Container>
     </section>
