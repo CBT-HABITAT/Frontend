@@ -21,8 +21,8 @@ export const siteConfig = {
   url: "https://cbthabitat.fr",
   phone: "06 61 12 46 34",
   phoneHref: "tel:+33661124634",
-  email: "contact@cbthabitat31.com",
-  emailHref: "mailto:contact@cbthabitat31.com",
+  email: "ichabitat.ads@gmail.com",
+  emailHref: "mailto:ichabitat.ads@gmail.com",
   address: {
     street: "Rue de la Découverte",
     postalCode: "31670",
