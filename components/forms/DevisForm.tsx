@@ -245,7 +245,7 @@ export function DevisForm({
       } catch (error) {
         console.error("Could not save the lead conversion marker.", error);
       }
-      router.push("/merci");
+      router.push(compact ? "/merci?source=fuite-toiture" : "/merci");
     } catch {
       setSubmissionError(
         "Impossible de confirmer l'envoi. Réessayez ou contactez-nous par téléphone.",
